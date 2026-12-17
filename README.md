@@ -1,5 +1,7 @@
 # We Are SST · Seguimiento del proyecto
 
+**Sitio publicado:** https://sandresog98.github.io/we-are-sst/ · **Repositorio:** https://github.com/sandresog98/we-are-sst
+
 Página web de una sola hoja (`index.html`) para compartir con el cliente el avance del proyecto:
 fases generales con pasos, pendientes del cliente, decisiones tomadas, datos reales del inventario
 y bitácora.
