@@ -218,6 +218,7 @@ html[data-theme="light"] #ringGrad stop:nth-child(3) { stop-color: #179e7e; }
 .global-bar { height: 10px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 9%, transparent); overflow: hidden; margin-bottom: 24px; position: relative; }
 .global-bar > i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--violet), var(--pink)); background-size: 200% 100%; transition: width .8s var(--ease); animation: barShimmer 4s linear infinite; position: relative; }
 @keyframes barShimmer { to { background-position: -200% 0; } }
+@keyframes barGrow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 .phases { display: flex; flex-direction: column; gap: 14px; }
 .phase { position: relative; border-radius: 22px; border: 1px solid var(--line); background: var(--panel); backdrop-filter: blur(14px); overflow: hidden; transition: border-color .3s, box-shadow .35s, transform .35s var(--ease), opacity .3s; }
@@ -241,7 +242,7 @@ html[data-theme="light"] #ringGrad stop:nth-child(3) { stop-color: #179e7e; }
 .phase.locked .phase-title h3 { color: var(--ink-2); }
 .phase-progress { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
 .pbar { flex: 1; max-width: 260px; height: 7px; border-radius: 99px; background: color-mix(in srgb, var(--ink) 9%, transparent); overflow: hidden; }
-.pbar > i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--violet)); transition: width .7s var(--ease); }
+.pbar > i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--violet)); background-size: 200% 100%; transition: width .7s var(--ease); transform-origin: left center; animation: barShimmer 4s linear infinite, barGrow .8s var(--ease) both; }
 .phase.done .pbar > i { background: linear-gradient(90deg, var(--green), var(--green-2)); }
 .phase-count { font-size: .78rem; font-weight: 700; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .phase-state { display: inline-flex; align-items: center; gap: 6px; font-size: .74rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
@@ -322,7 +323,7 @@ html[data-theme="light"] #ringGrad stop:nth-child(3) { stop-color: #179e7e; }
 .cmp .num { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
 .cmp .barcell { min-width: 110px; }
 .cmp .mbar { height: 6px; border-radius: 99px; background: color-mix(in srgb, var(--ink) 8%, transparent); overflow: hidden; margin-top: 4px; }
-.cmp .mbar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--violet)); transition: width 1s var(--ease); }
+.cmp .mbar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--violet)); background-size: 200% 100%; transition: width 1s var(--ease); transform-origin: left center; animation: barShimmer 4s linear infinite, barGrow .8s var(--ease) both; }
 .cmp .mbar.lt i { background: linear-gradient(90deg, var(--green), var(--accent)); }
 .tl { list-style: none; margin: 0; padding: 0 0 0 4px; position: relative; }
 .tl::before { content: ""; position: absolute; left: 11px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(180deg, var(--accent), var(--violet), transparent); border-radius: 2px; opacity: .6; }
