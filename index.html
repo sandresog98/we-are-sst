@@ -1,0 +1,1314 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>We Are SST · Seguimiento del proyecto</title>
+<meta name="description" content="Seguimiento vivo del proyecto We Are SST: fases, pasos desbloqueables, pendientes, datos reales y bitácora.">
+<style>
+/* ============================================================
+   We Are SST · Seguimiento del proyecto (un solo HTML)
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+:root {
+  --radius: 18px;
+  --font: "SF Pro Display", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  --green: #34d399;
+  --green-2: #059669;
+  --cyan: #38bdf8;
+  --violet: #8b5cf6;
+  --pink: #f472b6;
+  --amber: #fbbf24;
+  --orange: #fb923c;
+  --red: #fb7185;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #060c19;
+  --bg-2: #0a1428;
+  --panel: rgba(14, 27, 50, .72);
+  --panel-2: rgba(19, 36, 64, .86);
+  --panel-solid: #0e1c33;
+  --line: rgba(148, 183, 226, .16);
+  --line-2: rgba(148, 183, 226, .28);
+  --ink: #eef5fd;
+  --ink-2: #c8d8ec;
+  --muted: #8fa6c4;
+  --accent: #4cc9f0;
+  --accent-2: #8b5cf6;
+  --accent-ink: #04121f;
+  --glow: 0 0 0 1px rgba(76, 201, 240, .25), 0 18px 60px rgba(8, 20, 40, .55);
+  --done-bg: rgba(52, 211, 153, .12);
+  --shadow: 0 10px 40px rgba(0, 0, 0, .35);
+}
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f1f6fc;
+  --bg-2: #e6f0fa;
+  --panel: rgba(255, 255, 255, .82);
+  --panel-2: rgba(255, 255, 255, .95);
+  --panel-solid: #ffffff;
+  --line: rgba(18, 44, 78, .11);
+  --line-2: rgba(18, 44, 78, .2);
+  --ink: #0f2139;
+  --ink-2: #26405e;
+  --muted: #5d748f;
+  --accent: #0e8fc7;
+  --accent-2: #6d4de0;
+  --accent-ink: #ffffff;
+  --glow: 0 0 0 1px rgba(14, 143, 199, .18), 0 18px 50px rgba(16, 48, 88, .12);
+  --done-bg: rgba(5, 150, 105, .1);
+  --shadow: 0 10px 34px rgba(16, 48, 88, .1);
+}
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 15.5px;
+  line-height: 1.55;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background .4s ease, color .4s ease;
+}
+::selection { background: rgba(76, 201, 240, .35); }
+button { font: inherit; color: inherit; cursor: pointer; }
+a { color: var(--accent); }
+h1, h2, h3, h4 { margin: 0; line-height: 1.12; letter-spacing: -.02em; }
+p { margin: 0; }
+svg.ico { flex: none; vertical-align: middle; }
+.muted { color: var(--muted); }
+.mono { font-family: var(--mono); }
+
+/* ----- Fondo animado ----- */
+.bg-fx { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; background:
+  radial-gradient(1100px 700px at 8% -8%, rgba(76, 201, 240, .16), transparent 60%),
+  radial-gradient(900px 650px at 96% 4%, rgba(139, 92, 246, .17), transparent 60%),
+  radial-gradient(800px 700px at 50% 110%, rgba(52, 211, 153, .11), transparent 60%),
+  linear-gradient(180deg, var(--bg), var(--bg-2)); }
+.blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .45; will-change: transform; animation: drift 22s var(--ease) infinite alternate; }
+.blob.b1 { width: 460px; height: 460px; left: -120px; top: -100px; background: radial-gradient(circle, rgba(56, 189, 248, .55), transparent 70%); }
+.blob.b2 { width: 520px; height: 520px; right: -160px; top: 10%; background: radial-gradient(circle, rgba(139, 92, 246, .5), transparent 70%); animation-duration: 28s; animation-delay: -6s; }
+.blob.b3 { width: 440px; height: 440px; left: 26%; bottom: -180px; background: radial-gradient(circle, rgba(52, 211, 153, .42), transparent 70%); animation-duration: 25s; animation-delay: -12s; }
+html[data-theme="light"] .blob { opacity: .32; }
+@keyframes drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(60px, 40px, 0) scale(1.12); }
+  100% { transform: translate3d(-40px, 80px, 0) scale(.94); }
+}
+#bgCanvas { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; opacity: .7; }
+
+/* ----- Topbar ----- */
+.topbar { position: sticky; top: 0; z-index: 40; backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); background: color-mix(in srgb, var(--bg) 72%, transparent); border-bottom: 1px solid var(--line); }
+.topbar-in { max-width: 1180px; margin: 0 auto; padding: 12px 22px; display: flex; align-items: center; gap: 18px; }
+.brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); text-decoration: none; font-size: 1.02rem; white-space: nowrap; }
+.brand-mark { width: 34px; height: 34px; border-radius: 11px; display: grid; place-items: center; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; font-weight: 900; font-size: .8rem; box-shadow: 0 6px 20px rgba(76, 201, 240, .35); }
+.brand small { display: block; font-size: .68rem; font-weight: 600; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; line-height: 1.1; }
+.nav { display: flex; gap: 2px; margin-left: auto; flex-wrap: wrap; justify-content: center; }
+.nav a { color: var(--muted); text-decoration: none; font-size: .86rem; font-weight: 600; padding: 7px 11px; border-radius: 9px; transition: .2s; }
+.nav a:hover { color: var(--ink); background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.top-actions { display: flex; gap: 8px; align-items: center; }
+.icon-btn { width: 38px; height: 38px; border-radius: 11px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); display: grid; place-items: center; transition: transform .2s var(--ease), border-color .2s; }
+.icon-btn:hover { transform: translateY(-2px); border-color: var(--line-2); }
+@media (max-width: 860px) { .nav { display: none; } .topbar-in { justify-content: space-between; } }
+
+/* ----- Layout ----- */
+.wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+section.block { padding: 56px 0 12px; scroll-margin-top: 78px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: .76rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
+.eyebrow::before { content: ""; width: 22px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--accent), var(--accent-2)); }
+.sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; }
+.sec-head h2 { font-size: clamp(1.55rem, 3vw, 2.15rem); }
+.sec-head p { color: var(--muted); max-width: 60ch; margin-top: 8px; }
+
+/* ----- Botones ----- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 0 16px; border-radius: 12px; border: 1px solid var(--line-2); background: var(--panel); color: var(--ink); font-weight: 700; font-size: .9rem; text-decoration: none; transition: transform .2s var(--ease), box-shadow .2s, border-color .2s, background .2s; }
+.btn:hover { transform: translateY(-2px); border-color: var(--line-2); box-shadow: 0 10px 26px rgba(0, 0, 0, .18); }
+.btn:active { transform: translateY(0) scale(.98); }
+.btn-primary { border: 0; background: linear-gradient(120deg, var(--accent), var(--accent-2)); color: #fff; box-shadow: 0 10px 28px rgba(76, 201, 240, .28); }
+.btn-primary:hover { box-shadow: 0 14px 34px rgba(76, 201, 240, .4); }
+.btn-ghost { background: transparent; }
+.btn-sm { min-height: 34px; padding: 0 11px; font-size: .82rem; border-radius: 9px; }
+.btn:focus-visible, .icon-btn:focus-visible, .step:focus-visible, .phase-head:focus-visible, .ask:focus-visible, .nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ----- Hero ----- */
+.hero { padding: 58px 0 18px; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, .75fr); gap: 34px; align-items: center; }
+@media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } }
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); font-size: .8rem; font-weight: 700; color: var(--ink-2); }
+.pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(52, 211, 153, .6); animation: ping 2s infinite; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, .65); } 70% { box-shadow: 0 0 0 9px rgba(52, 211, 153, 0); } 100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); } }
+.hero h1 { font-size: clamp(2.5rem, 6.4vw, 4.6rem); font-weight: 850; margin: 18px 0 10px; letter-spacing: -.045em; line-height: .98; }
+.grad-text { background: linear-gradient(100deg, var(--accent) 0%, #a78bfa 45%, var(--pink) 80%, var(--amber) 105%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: gradShift 9s ease-in-out infinite alternate; }
+@keyframes gradShift { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+.hero-sub { font-size: clamp(1.02rem, 1.7vw, 1.22rem); color: var(--ink-2); max-width: 56ch; margin-bottom: 22px; }
+.hero-sub b { color: var(--ink); }
+.hero-cta { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 26px; }
+.hero-mini { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 600px; }
+.mini { padding: 13px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--panel); backdrop-filter: blur(12px); }
+.mini .k { display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .09em; font-weight: 800; color: var(--muted); margin-bottom: 3px; }
+.mini .v { font-size: 1.28rem; font-weight: 800; letter-spacing: -.02em; }
+.mini .v.small { font-size: .92rem; line-height: 1.25; font-weight: 700; }
+.mini .s { display: block; font-size: .76rem; color: var(--muted); margin-top: 2px; }
+@media (max-width: 560px) { .hero-mini { grid-template-columns: 1fr; } }
+
+/* Anillo de progreso */
+.ring-card { position: relative; padding: 26px 24px 22px; border-radius: 26px; border: 1px solid var(--line); background: var(--panel); backdrop-filter: blur(16px); box-shadow: var(--glow); overflow: hidden; }
+.ring-card::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: linear-gradient(135deg, rgba(76, 201, 240, .55), transparent 35%, transparent 65%, rgba(139, 92, 246, .55)); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; pointer-events: none; }
+.ring-wrap { position: relative; width: 214px; height: 214px; margin: 0 auto 14px; }
+.ring-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.ring-track { fill: none; stroke: color-mix(in srgb, var(--ink) 10%, transparent); stroke-width: 15; }
+.ring-fg { fill: none; stroke: url(#ringGrad); stroke-width: 15; stroke-linecap: round; stroke-dasharray: 490.09; stroke-dashoffset: 490.09; transition: stroke-dashoffset 1s var(--ease); filter: drop-shadow(0 0 10px rgba(76, 201, 240, .45)); }
+.ring-center { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; }
+.ring-center .pct { font-size: 2.9rem; font-weight: 850; letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
+.ring-center .lbl { font-size: .68rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 800; color: var(--muted); margin-top: 6px; }
+.ring-meta { text-align: center; }
+.ring-meta .next-k { font-size: .7rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 800; color: var(--muted); }
+.ring-meta .next-v { margin-top: 4px; font-weight: 700; font-size: .95rem; color: var(--ink); }
+.ring-foot { display: flex; justify-content: space-between; gap: 8px; margin-top: 14px; padding-top: 13px; border-top: 1px dashed var(--line); font-size: .8rem; color: var(--muted); }
+.ring-foot b { color: var(--ink); }
+
+/* ----- KPIs ----- */
+.kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 960px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .kpi-grid { grid-template-columns: 1fr; } }
+.kpi { position: relative; padding: 18px 17px 16px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--panel); backdrop-filter: blur(12px); overflow: hidden; transition: transform .35s var(--ease), border-color .3s, box-shadow .3s; }
+.kpi:hover { transform: translateY(-5px); border-color: var(--line-2); box-shadow: var(--shadow); }
+.kpi::after { content: ""; position: absolute; right: -30px; top: -30px; width: 110px; height: 110px; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--accent) 25%, transparent), transparent 70%); opacity: .6; transition: .4s; }
+.kpi:hover::after { transform: scale(1.5); opacity: .9; }
+.kpi-ico { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); margin-bottom: 12px; }
+.kpi:nth-child(3n+2) .kpi-ico { background: color-mix(in srgb, var(--violet) 15%, transparent); color: #a78bfa; }
+.kpi:nth-child(3n) .kpi-ico { background: color-mix(in srgb, var(--green) 15%, transparent); color: var(--green); }
+.kpi-num { font-size: 1.72rem; font-weight: 850; letter-spacing: -.035em; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.kpi-label { font-weight: 700; font-size: .88rem; color: var(--ink-2); margin-top: 3px; }
+.kpi-sub { font-size: .77rem; color: var(--muted); margin-top: 3px; }
+
+/* ----- Fases ----- */
+.phase-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .8rem; color: var(--muted); margin-left: auto; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.lg-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.lg-done { background: var(--green); }
+.lg-cur { background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
+.lg-lock { background: var(--muted); opacity: .6; }
+.global-bar { height: 10px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 9%, transparent); overflow: hidden; margin-bottom: 24px; position: relative; }
+.global-bar > i { display: block; height: 100%; width: 0; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--violet), var(--pink)); background-size: 200% 100%; transition: width .8s var(--ease); animation: barShimmer 4s linear infinite; position: relative; }
+@keyframes barShimmer { to { background-position: -200% 0; } }
+
+.phases { display: flex; flex-direction: column; gap: 14px; }
+.phase { position: relative; border-radius: 22px; border: 1px solid var(--line); background: var(--panel); backdrop-filter: blur(14px); overflow: hidden; transition: border-color .3s, box-shadow .35s, transform .35s var(--ease), opacity .3s; }
+.phase:hover { border-color: var(--line-2); }
+.phase.open { box-shadow: var(--shadow); }
+.phase.done { border-color: color-mix(in srgb, var(--green) 45%, var(--line)); }
+.phase.active { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 28%, transparent), 0 18px 55px rgba(8, 30, 60, .3); }
+.phase.active::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: linear-gradient(180deg, var(--accent), var(--violet)); }
+.phase.locked { background: color-mix(in srgb, var(--panel) 60%, transparent); }
+.phase.shake { animation: shake .4s; }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(3px); } }
+.phase-head { width: 100%; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 16px; align-items: center; padding: 18px 20px; background: transparent; border: 0; text-align: left; }
+@media (max-width: 700px) { .phase-head { grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; padding: 15px 14px; } .phase-head .phase-state { grid-column: 2 / -1; justify-self: start; } }
+.phase-num { width: 46px; height: 46px; border-radius: 15px; display: grid; place-items: center; font-weight: 850; font-size: 1.02rem; background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink-2); border: 1px solid var(--line); transition: .3s; }
+.phase.done .phase-num { background: linear-gradient(135deg, var(--green), var(--green-2)); color: #04150f; border-color: transparent; box-shadow: 0 8px 20px rgba(52, 211, 153, .28); }
+.phase.active .phase-num { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; border-color: transparent; box-shadow: 0 8px 24px rgba(76, 201, 240, .35); animation: numPulse 2.8s ease-in-out infinite; }
+@keyframes numPulse { 0%, 100% { box-shadow: 0 8px 24px rgba(76, 201, 240, .3); } 50% { box-shadow: 0 8px 34px rgba(139, 92, 246, .55); } }
+.phase-title { min-width: 0; }
+.phase-title h3 { font-size: 1.08rem; font-weight: 800; letter-spacing: -.015em; }
+.phase-title p { font-size: .86rem; color: var(--muted); margin-top: 3px; }
+.phase.locked .phase-title h3 { color: var(--ink-2); }
+.phase-progress { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.pbar { flex: 1; max-width: 260px; height: 7px; border-radius: 99px; background: color-mix(in srgb, var(--ink) 9%, transparent); overflow: hidden; }
+.pbar > i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--violet)); transition: width .7s var(--ease); }
+.phase.done .pbar > i { background: linear-gradient(90deg, var(--green), var(--green-2)); }
+.phase-count { font-size: .78rem; font-weight: 700; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.phase-state { display: inline-flex; align-items: center; gap: 6px; font-size: .74rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; white-space: nowrap; }
+.phase.done .phase-state { background: color-mix(in srgb, var(--green) 15%, transparent); color: var(--green); }
+.phase.active .phase-state { background: color-mix(in srgb, var(--accent) 15%, transparent); color: var(--accent); }
+.phase.locked .phase-state { background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--muted); }
+.chev { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; color: var(--muted); transition: transform .35s var(--ease), background .2s; }
+.phase.open .chev { transform: rotate(180deg); background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink); }
+.phase-body { display: none; padding: 0 20px 20px 82px; }
+.phase.open .phase-body { display: block; }
+@media (max-width: 700px) { .phase-body { padding: 0 14px 16px; } }
+.phase-note { font-size: .84rem; color: var(--muted); padding: 10px 12px; border-radius: 11px; background: color-mix(in srgb, var(--ink) 5%, transparent); border: 1px dashed var(--line); margin-bottom: 12px; display: flex; gap: 8px; align-items: flex-start; }
+.steps { display: flex; flex-direction: column; gap: 7px; }
+.step { width: 100%; display: flex; align-items: flex-start; gap: 12px; text-align: left; padding: 11px 13px; border-radius: 13px; border: 1px solid var(--line); background: color-mix(in srgb, var(--panel-solid) 55%, transparent); transition: transform .22s var(--ease), border-color .22s, background .22s, opacity .22s; animation: stepIn .42s var(--ease) both; animation-delay: calc(var(--i, 0) * 45ms); }
+@keyframes stepIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.step:hover { transform: translateX(3px); border-color: var(--line-2); }
+.step-ico { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; margin-top: 1px; border: 1.6px solid var(--line-2); color: var(--muted); transition: .25s; }
+.step-txt { flex: 1; min-width: 0; }
+.step-t { display: block; font-weight: 700; font-size: .92rem; line-height: 1.35; }
+.step-d { display: block; font-size: .8rem; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+.step-tag { flex: none; font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; padding: 4px 8px; border-radius: 999px; white-space: nowrap; margin-top: 2px; }
+.step.done { border-color: color-mix(in srgb, var(--green) 28%, var(--line)); background: var(--done-bg); }
+.step.done .step-ico { background: linear-gradient(135deg, var(--green), var(--green-2)); border-color: transparent; color: #04150f; }
+.step.done .step-tag { background: color-mix(in srgb, var(--green) 16%, transparent); color: var(--green); }
+.step.done:hover .step-ico { transform: rotate(-10deg) scale(1.06); }
+.step.current { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); background: color-mix(in srgb, var(--accent) 8%, var(--panel-solid)); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 10%, transparent); position: relative; overflow: hidden; }
+.step.current::before { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 20%, color-mix(in srgb, var(--accent) 16%, transparent) 50%, transparent 80%); transform: translateX(-100%); animation: sweep 3.2s ease-in-out infinite; pointer-events: none; }
+@keyframes sweep { 0%, 55% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+.step.current .step-ico { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); animation: stepPing 1.9s infinite; }
+@keyframes stepPing { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); } 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+.step.current .step-tag { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
+.step.current:hover { transform: translateX(3px) translateY(-1px); }
+.step.locked { opacity: .52; cursor: not-allowed; }
+.step.locked:hover { transform: none; }
+.step.locked .step-tag { background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--muted); }
+.step.shake { animation: shake .35s; }
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: var(--d, 0ms); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ----- Pendientes ----- */
+.two-col { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 18px; align-items: start; }
+@media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+.panel { border-radius: 22px; border: 1px solid var(--line); background: var(--panel); backdrop-filter: blur(14px); padding: 20px; box-shadow: var(--shadow); }
+.panel h3 { font-size: 1.05rem; display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.panel .panel-sub { font-size: .82rem; color: var(--muted); margin-bottom: 14px; }
+.now-list { display: flex; flex-direction: column; gap: 9px; }
+.now-item { display: flex; align-items: center; gap: 12px; padding: 12px 13px; border-radius: 14px; border: 1px solid var(--line); background: color-mix(in srgb, var(--panel-solid) 55%, transparent); transition: .25s var(--ease); }
+.now-item:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.now-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent); flex: none; animation: ping 2s infinite; }
+.now-txt { flex: 1; min-width: 0; }
+.now-txt .ph { display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .07em; font-weight: 800; color: var(--muted); }
+.now-txt .st { display: block; font-weight: 700; font-size: .9rem; line-height: 1.3; }
+.now-go { flex: none; }
+.asks { display: flex; flex-direction: column; gap: 8px; }
+.ask { width: 100%; display: flex; align-items: flex-start; gap: 11px; padding: 11px 12px; border-radius: 13px; border: 1px solid var(--line); background: color-mix(in srgb, var(--panel-solid) 55%, transparent); text-align: left; transition: .25s var(--ease); }
+.ask:hover { transform: translateY(-2px); border-color: var(--line-2); }
+.ask-ico { flex: none; width: 24px; height: 24px; border-radius: 8px; border: 1.6px solid var(--line-2); display: grid; place-items: center; color: var(--muted); margin-top: 1px; transition: .25s; }
+.ask-txt { flex: 1; min-width: 0; }
+.ask-t { display: block; font-weight: 700; font-size: .89rem; line-height: 1.35; }
+.ask-d { display: block; font-size: .79rem; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+.ask-tag { flex: none; font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; padding: 4px 8px; border-radius: 999px; background: color-mix(in srgb, var(--amber) 15%, transparent); color: var(--amber); margin-top: 2px; white-space: nowrap; }
+.ask.done { border-color: color-mix(in srgb, var(--green) 32%, var(--line)); background: var(--done-bg); }
+.ask.done .ask-ico { background: linear-gradient(135deg, var(--green), var(--green-2)); border-color: transparent; color: #04150f; }
+.ask.done .ask-tag { background: color-mix(in srgb, var(--green) 16%, transparent); color: var(--green); }
+.ask-count { font-size: .78rem; font-weight: 700; color: var(--muted); }
+.decisions { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; margin-top: 16px; }
+.decision { padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: color-mix(in srgb, var(--panel-solid) 50%, transparent); }
+.decision b { display: block; font-size: .86rem; }
+.decision span { display: block; font-size: .78rem; color: var(--muted); margin-top: 2px; line-height: 1.4; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.chip { display: inline-flex; align-items: center; gap: 5px; font-size: .76rem; font-weight: 700; padding: 4px 9px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 6%, transparent); border: 1px solid var(--line); color: var(--ink-2); }
+
+/* ----- Datos ----- */
+.data-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 18px; align-items: start; }
+@media (max-width: 900px) { .data-grid { grid-template-columns: 1fr; } }
+.cmp { width: 100%; border-collapse: collapse; font-size: .88rem; }
+.cmp th { text-align: left; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); padding: 8px 9px; border-bottom: 1px solid var(--line-2); white-space: nowrap; }
+.cmp td { padding: 10px 9px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.cmp td:first-child { font-weight: 700; }
+.cmp .num { font-variant-numeric: tabular-nums; font-weight: 700; white-space: nowrap; }
+.cmp .barcell { min-width: 110px; }
+.cmp .mbar { height: 6px; border-radius: 99px; background: color-mix(in srgb, var(--ink) 8%, transparent); overflow: hidden; margin-top: 4px; }
+.cmp .mbar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--accent), var(--violet)); transition: width 1s var(--ease); }
+.cmp .mbar.lt i { background: linear-gradient(90deg, var(--green), var(--accent)); }
+.tl { list-style: none; margin: 0; padding: 0 0 0 4px; position: relative; }
+.tl::before { content: ""; position: absolute; left: 11px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(180deg, var(--accent), var(--violet), transparent); border-radius: 2px; opacity: .6; }
+.tl li { position: relative; padding: 0 0 16px 34px; }
+.tl li:last-child { padding-bottom: 0; }
+.tl .tl-dot { position: absolute; left: 4px; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--panel-solid); border: 3px solid var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 14%, transparent); }
+.tl li:nth-child(2) .tl-dot { border-color: var(--violet); box-shadow: 0 0 0 4px color-mix(in srgb, var(--violet) 14%, transparent); }
+.tl li:nth-child(3) .tl-dot { border-color: var(--green); box-shadow: 0 0 0 4px color-mix(in srgb, var(--green) 14%, transparent); }
+.tl li:nth-child(4) .tl-dot { border-color: var(--amber); box-shadow: 0 0 0 4px color-mix(in srgb, var(--amber) 14%, transparent); }
+.tl li:nth-child(5) .tl-dot { border-color: var(--pink); box-shadow: 0 0 0 4px color-mix(in srgb, var(--pink) 14%, transparent); }
+.tl .tl-date { display: block; font-size: .7rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
+.tl .tl-title { display: block; font-weight: 800; font-size: .93rem; margin-top: 1px; }
+.tl .tl-text { display: block; font-size: .82rem; color: var(--muted); margin-top: 2px; line-height: 1.45; }
+.note { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; padding: 11px 13px; border-radius: 13px; border: 1px dashed color-mix(in srgb, var(--amber) 45%, var(--line)); background: color-mix(in srgb, var(--amber) 8%, transparent); font-size: .82rem; color: var(--ink-2); line-height: 1.45; }
+
+/* ----- Footer / toasts / confetti ----- */
+footer { margin-top: 70px; padding: 26px 0 40px; border-top: 1px solid var(--line); }
+.foot-in { max-width: 1180px; margin: 0 auto; padding: 0 22px; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; font-size: .82rem; color: var(--muted); }
+#toastWrap { position: fixed; right: 18px; bottom: 18px; z-index: 200; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; pointer-events: none; max-width: min(360px, calc(100vw - 36px)); }
+.toast { display: flex; align-items: flex-start; gap: 9px; padding: 11px 14px; border-radius: 14px; background: var(--panel-solid); border: 1px solid var(--line-2); box-shadow: var(--shadow); font-size: .85rem; font-weight: 600; line-height: 1.35; animation: toastIn .35s var(--ease) both; pointer-events: auto; }
+.toast.out { animation: toastOut .3s ease both; }
+.toast .t-ico { flex: none; margin-top: 1px; }
+.toast.ok .t-ico { color: var(--green); }
+.toast.warn .t-ico { color: var(--amber); }
+.toast.unlock .t-ico { color: var(--pink); }
+.toast.info .t-ico { color: var(--accent); }
+@keyframes toastIn { from { opacity: 0; transform: translateY(12px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes toastOut { to { opacity: 0; transform: translateY(8px) scale(.97); } }
+#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 150; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+  #bgCanvas { display: none; }
+  .reveal { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="bg-fx" aria-hidden="true">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+</div>
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#inicio">
+      <span class="brand-mark">WS</span>
+      <span>We Are SST<small>Seguimiento del proyecto</small></span>
+    </a>
+    <nav class="nav" aria-label="Secciones">
+      <a href="#fases">Fases</a>
+      <a href="#pendientes">Pendientes</a>
+      <a href="#datos">Datos reales</a>
+      <a href="#bitacora">Bitácora</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn" id="themeBtn" type="button" title="Cambiar tema" aria-label="Cambiar tema claro u oscuro"></button>
+      <button class="icon-btn" id="copyBtn" type="button" title="Copiar resumen del avance" aria-label="Copiar resumen del avance"></button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero wrap" id="inicio">
+    <div class="hero-grid">
+      <div>
+        <span class="pill"><span class="dot"></span> Actualizado · <span id="fechaTxt"></span></span>
+        <h1><span class="grad-text">We Are SST</span><br>Seguimiento del proyecto</h1>
+        <p class="hero-sub">De carpetas dispersas a un sistema claro, trazable y listo para auditoría. <b>La IA propone, el equipo decide</b> · avance en vivo de La Taperia y Colviajes.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#fases">Ver fases y pasos</a>
+          <a class="btn" href="#pendientes">Pendientes del cliente</a>
+          <button class="btn btn-ghost" id="demoBtn" type="button">Modo demo: completar todo</button>
+        </div>
+        <div class="hero-mini">
+          <div class="mini"><span class="k">Fases</span><span class="v" id="miniFases">—</span><span class="s">completadas</span></div>
+          <div class="mini"><span class="k">Pasos</span><span class="v" id="miniPasos">—</span><span class="s">del plan completados</span></div>
+          <div class="mini"><span class="k">Pendientes cliente</span><span class="v" id="miniCliente">—</span><span class="s">por recibir / definir</span></div>
+        </div>
+      </div>
+      <aside class="ring-card" aria-label="Progreso general">
+        <div class="ring-wrap">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#38bdf8"/><stop offset="50%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#f472b6"/>
+              </linearGradient>
+            </defs>
+            <circle class="ring-track" cx="100" cy="100" r="78"></circle>
+            <circle class="ring-fg" id="ringFg" cx="100" cy="100" r="78"></circle>
+          </svg>
+          <div class="ring-center">
+            <div>
+              <div class="pct" id="heroPct">0%</div>
+              <div class="lbl">Avance total</div>
+            </div>
+          </div>
+        </div>
+        <div class="ring-meta">
+          <span class="next-k">Próximo hito</span>
+          <div class="next-v" id="nextMilestone">—</div>
+        </div>
+        <div class="ring-foot">
+          <span><b id="ringDone">0</b> de <span id="ringTotal">0</span> pasos</span>
+          <span><b id="ringPend">0</b> por hacer</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- KPIs -->
+  <section class="wrap" aria-label="Indicadores">
+    <div class="kpi-grid" id="kpiGrid"></div>
+  </section>
+
+  <!-- FASES -->
+  <section class="block wrap" id="fases">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Roadmap interactivo</span>
+        <h2>Fases generales</h2>
+        <p>Marca cada paso como hecho para desbloquear el siguiente y la siguiente fase. El avance se guarda en este navegador.</p>
+      </div>
+      <div class="phase-toolbar">
+        <button class="btn btn-sm" id="resetBtn" type="button">Restablecer avance real</button>
+        <div class="legend" aria-hidden="true">
+          <span><i class="lg-dot lg-done"></i> Hecho</span>
+          <span><i class="lg-dot lg-cur"></i> En curso</span>
+          <span><i class="lg-dot lg-lock"></i> Bloqueado</span>
+        </div>
+      </div>
+    </div>
+    <div class="global-bar" aria-hidden="true"><i id="globalBar"></i></div>
+    <div class="phases" id="phases"></div>
+  </section>
+
+  <!-- PENDIENTES -->
+  <section class="block wrap" id="pendientes">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Foco y bloqueos</span>
+        <h2>Pendientes y decisiones</h2>
+        <p>Lo que sigue ahora mismo, lo que necesitamos del cliente y las decisiones que ya tomamos.</p>
+      </div>
+    </div>
+    <div class="two-col">
+      <div class="panel">
+        <h3>Ahora mismo</h3>
+        <p class="panel-sub">Pasos en curso de las fases abiertas. Haz clic en “Ir” o directamente en el paso.</p>
+        <div class="now-list" id="nowList"></div>
+      </div>
+      <div class="panel">
+        <div class="row-between" style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap">
+          <div>
+            <h3>Pendiente del cliente</h3>
+            <p class="panel-sub">Marca lo que ya te hayan confirmado o entregado.</p>
+          </div>
+          <span class="ask-count" id="askCount">0 de 0 recibidos</span>
+        </div>
+        <div class="asks" id="askList"></div>
+      </div>
+    </div>
+    <div class="panel" style="margin-top:18px">
+      <h3>Decisiones tomadas</h3>
+      <p class="panel-sub">Base acordada para el MVP (las plantillas reales se cargan cuando el negocio las comparta).</p>
+      <div class="decisions" id="decisions"></div>
+      <div class="note"><span>⚠️</span><span><b>Diferencia a reconciliar:</b> SGI de Colviajes trae <b>7.396 archivos / 7,83 GB</b> en los ZIP reales frente a <b>2.457 archivos / 2,24 GB</b> de la presentación inicial. La Taperia coincide (438 vs 439).</span></div>
+    </div>
+  </section>
+
+  <!-- DATOS -->
+  <section class="block wrap" id="datos">
+    <div class="sec-head">
+      <div>
+        <span class="eyebrow">Línea base medida</span>
+        <h2>Datos reales del inventario</h2>
+        <p>Medición sobre los archivos extraídos de los ZIP: hashes SHA-256, duplicados exactos, nombres repetidos, videos y candidatos a obsoletos.</p>
+      </div>
+    </div>
+    <div class="data-grid">
+      <div class="panel">
+        <h3>La Taperia vs. SGI de Colviajes</h3>
+        <p class="panel-sub">Total: 7.835 archivos · 9,13 GB descomprimidos · 110 videos (3,95 GB).</p>
+        <div style="overflow-x:auto">
+          <table class="cmp">
+            <thead><tr><th>Métrica</th><th>La Taperia</th><th>SGI Colviajes</th></tr></thead>
+            <tbody id="cmpBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel" id="bitacora" style="scroll-margin-top:78px">
+        <h3>Bitácora</h3>
+        <p class="panel-sub">Lo entregado y verificado hasta hoy.</p>
+        <ul class="tl" id="timeline"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <span><b>We Are SST</b> · Seguimiento del proyecto · página autocontenida y offline.</span>
+    <span>El avance se guarda en este navegador (localStorage).</span>
+  </div>
+</footer>
+
+<div id="toastWrap" aria-live="polite" aria-atomic="false"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<noscript><div style="padding:20px;text-align:center">Activa JavaScript para ver el seguimiento interactivo.</div></noscript>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     DATOS DEL PROYECTO (actualizar aquí cuando avance)
+     ============================================================ */
+  const PROYECTO = {
+    nombre: 'We Are SST',
+    actualizado: '17 de diciembre de 2026',
+    version: 'v0.1.0',
+    fases: [
+      {
+        id: 'f0', numero: 0, icono: 'layers',
+        nombre: 'Fundación + extracción',
+        resumen: 'Workspace, Core técnico, base de datos, datos reales extraídos y entorno local funcionando.',
+        hechosIniciales: 6, abiertaInicial: true,
+        pasos: [
+          { t: 'Estructura del workspace', d: 'app/ para código, datos_ge/ para datos y plan/ para el contexto vivo, todo dentro de gestion_empresas/.' },
+          { t: 'Core PHP + auth + CSRF + auditoría + storage local', d: 'Base técnica G3 sin framework ni Composer; un solo rol en el MVP y registro de acciones.' },
+          { t: 'Base de datos, demo y catálogo SST', d: 'DDL sin FK ni ENUM, seed con La Taperia y Colviajes, 60 estándares, 5 carpetas y 69 tipos documentales.' },
+          { t: 'Extracción de los 5 ZIP reales', d: '439 archivos de La Taperia y 7.396 del SGI de Colviajes, con manifiestos SHA-256 y copia de trabajo.' },
+          { t: 'Pruebas y flujo SST probado', d: '17 pruebas en verde y recorrido HTTP completo de las 9 etapas del expediente SST.' },
+          { t: 'Vhost local, documentación y plan vivo', d: 'Apache gestion_empresas.test:8080, README, estado, demo y bitácora del proyecto.' }
+        ]
+      },
+      {
+        id: 'f1', numero: 1, icono: 'building',
+        nombre: 'Empresas, módulos y flujo SST',
+        resumen: 'Dos empresas piloto, catálogo SST y el expediente del HTML convertido en flujo persistido y auditado.',
+        hechosIniciales: 6, abiertaInicial: true,
+        pasos: [
+          { t: 'Empresas piloto con módulos activables', d: 'La Taperia (SG-SST) y Colviajes (SGI + PESV + SARLAFT) con contactos, procesos y cargos.' },
+          { t: 'Catálogo SST completo', d: '60 estándares, perfiles 7/21/60, 5 carpetas con 31 ítems y 69 tipos documentales con código TIPO-SST-NN.' },
+          { t: 'Expediente SST persistido', d: 'Las 9 etapas y compuertas del flujograma con estados, congelamiento de perfil y bitácora.' },
+          { t: 'Pantalla del expediente SST', d: 'Formularios por etapa, siguiente acción pendiente, lista de estándares aplicables y eventos.' },
+          { t: 'Flujo completo probado', d: '24 trabajadores + riesgo III → 21 estándares → … → documentación → “Proceso terminado”.' },
+          { t: 'Auditoría y rol único del MVP', d: 'roles.json canónico, sesiones, CSRF y auditoría por usuario.' },
+          { t: 'Estructura visual de los 7 bloques por empresa', d: 'Vista de navegación 01_Administracion … 07_Archivo con módulos activables (sin carpetas vacías).' },
+          { t: 'Edición de empresas, contactos y responsables', d: 'CRUD completo y contacto responsable de aprobación por empresa.' },
+          { t: 'Materializar documentos del catálogo al cerrar', d: 'Al completar la documentación se crean los documentos del repositorio (doc_documentos) listos para la fase 3.' }
+        ]
+      },
+      {
+        id: 'f2', numero: 2, icono: 'archive',
+        nombre: 'Inventario y organización',
+        resumen: 'Los archivos reales medidos con hash, duplicados y línea base. Falta clasificarlos y organizarlos con IA supervisada.',
+        hechosIniciales: 4, abiertaInicial: true,
+        pasos: [
+          { t: 'Inventario La Taperia', d: '439 archivos · 1,30 GB · 171 carpetas (11 vacías) · 14 videos · 17 obsoletos candidatos.' },
+          { t: 'Inventario SGI Colviajes', d: '7.396 archivos · 7,83 GB · 2.775 carpetas (319 vacías) · 96 videos · 662 obsoletos candidatos.' },
+          { t: 'Duplicados, nombres y línea base en CSV', d: '1.131 grupos de duplicados exactos por hash, 1.076 grupos de nombres repetidos y línea base congelada.' },
+          { t: 'Pantalla de inventario con filtros', d: 'Métricas reales, filtros por duplicados/videos/obsoletos, búsqueda y paginación.' },
+          { t: 'Normalizar el workspace de trabajo', d: 'Quitar espacios finales y normalizar Unicode (NFC) sin tocar extraido/, conservando ruta_origen.' },
+          { t: 'Clasificación IA por lotes', d: 'DeepSeek V4.1 Flash propone bloque, módulo, tipo, código, versión y confianza; el usuario corrige.' },
+          { t: 'Planes de organización con aprobación', d: 'Renombrar, mover, depurar e indexar como planes revisables con backup y reversión.' },
+          { t: 'Aprobación del responsable del cliente y rollback', d: 'Constancia de aprobación en el plan y reversión verificada con el backup.' }
+        ]
+      },
+      {
+        id: 'f3', numero: 3, icono: 'file',
+        nombre: 'Documentos, plantillas e IA',
+        resumen: 'Repositorio versionado en Markdown con plantillas, redacción, comparación, extracción y análisis de requisitos.',
+        hechosIniciales: 0, abiertaInicial: false,
+        pasos: [
+          { t: 'Documentos con estado y vigencia en metadatos', d: 'Código PO-SST-01, versión V01/V02 y vigencia vigente/obsoleto/histórico fuera de las carpetas.' },
+          { t: 'Workspace Markdown versionado', d: 'Versiones inmutables, diff, aprobación humana y archivos originales conservados.' },
+          { t: 'Carga de plantillas', d: 'Plantillas provisionales ya sembradas; se cargan las reales cuando el negocio las comparta.' },
+          { t: 'Redacción IA desde plantilla', d: 'Borrador Markdown con [COMPLETAR: …] a partir de contexto real de la empresa.' },
+          { t: 'Comparación en las tres modalidades', d: 'Versión vs versión, documento vs plantilla y documento vs requisito/estándar.' },
+          { t: 'Extracción IA a JSON validado', d: 'Metadatos y campos clave con citas y confianza; volcado a metadatos con aprobación.' },
+          { t: 'Análisis contra requisitos', d: 'Hallazgos cumple/parcial/no cumple/dudoso con cita textual obligatoria y tablero de brechas.' },
+          { t: 'Búsqueda exacta y vencimientos', d: '“política SST” → PO-SST-01 V02 vigente con ruta; lista de documentos vencidos o por vencer.' },
+          { t: 'Bóveda de datos sensibles', d: 'Salud, cédulas y planillas con acceso restringido y minimización en prompts de IA.' }
+        ]
+      },
+      {
+        id: 'f4', numero: 4, icono: 'bot',
+        nombre: 'Agentes, MCP y auditoría',
+        resumen: 'Copiloto interno y agentes externos que leen, analizan y proponen cambios que un humano autoriza.',
+        hechosIniciales: 0, abiertaInicial: false,
+        pasos: [
+          { t: 'Catálogo de herramientas de lectura', d: 'Compartido entre copiloto y servidor MCP, filtrado por permisos y alcance.' },
+          { t: 'Copiloto interno con contexto del expediente', d: '“¿Qué falta?”, “¿qué está duplicado?”, “¿cuál es la versión vigente?” con datos reales.' },
+          { t: 'Planes autorizables con diff y ejecución', d: 'proponer_plan → revisar → autorizar/rechazar → ejecución transaccional y auditoría.' },
+          { t: 'Servidor MCP por stdio + tokens', d: 'OpenCode u otro agente consulta y propone; nunca escribe directo sin autorización humana.' },
+          { t: 'Contabilidad IA y límites', d: 'Tokens, costo, latencia, cupo diario y tope de tasa.' },
+          { t: 'Paquete de auditoría y demo final', d: 'Índice + soportes de un periodo y guion de demo repetible de 12–15 minutos.' }
+        ]
+      },
+      {
+        id: 'f5', numero: 5, icono: 'rocket',
+        nombre: 'Post-MVP',
+        resumen: 'Escala, gobierno y operación cuando el piloto ya demuestra valor.',
+        hechosIniciales: 0, abiertaInicial: false,
+        pasos: [
+          { t: 'Roles segmentados y permisos', d: 'Consultor, revisor, cliente y agentes con alcances diferenciados.' },
+          { t: 'Portal cliente', d: 'Carga de documentos y aprobaciones del responsable del cliente.' },
+          { t: 'Drive bidireccional y carpeta espejo', d: 'Importación masiva, publicación de aprobados y sincronización de cambios.' },
+          { t: 'Export DOCX/PDF y firma electrónica', d: 'Render con plantilla corporativa desde el Markdown canónico.' },
+          { t: 'PESV y SARLAFT profundos + alertas', d: 'Catálogo de requisitos propio y recordatorios de vencimiento.' },
+          { t: 'R2/S3 y despliegue en nube', d: 'Multiusuario remoto, respaldo gestionado y egreso cero para IA.' }
+        ]
+      }
+    ],
+    cliente: [
+      { t: 'Plantillas reales', d: 'Archivos oficiales por tipo documental (DOCX/PDF/XLSX); aún no compartidas. Hay 2–3 provisionales para la demo.' },
+      { t: 'API key de SiliconFlow + presupuesto', d: 'Para DeepSeek V4.1 Flash: clasificación, redacción, comparación, extracción y análisis.' },
+      { t: 'Explicar la diferencia del SGI', d: 'ZIP reales: 7.396 archivos / 7,83 GB frente a 2.457 / 2,24 GB de la presentación (¿históricos, copias u otro universo?).' },
+      { t: 'Matriz estándar ↔ documento ↔ requisito', d: 'Y checklists de requisitos por tipo documental, validados por el especialista SST.' },
+      { t: 'Responsable del cliente que aprueba', d: 'Quién es y cómo se evidencia su aprobación en el MVP (correo, acta, firma).' },
+      { t: 'Validar la regla de obsoletos candidatos', d: '17 en La Taperia y 662 en SGI detectados por nombre/ruta (OBSOLETOS, COPIA, REVISAR, FINAL…).' },
+      { t: 'Retención y datos sensibles', d: 'Años de conservación y tratamiento de exámenes médicos, cédulas y planillas (Ley 1581).' },
+      { t: 'Operación del piloto', d: 'Cuántos usuarios, acceso desde un PC o red local, respaldo de datos_ge/ + base de datos y alcance de Colviajes.' }
+    ],
+    decisiones: [
+      { t: 'Stack PHP 8.2 + MariaDB 11.8', d: 'Estándar AndApps G3, sin framework ni Composer, sin FK ni ENUM.' },
+      { t: 'Todo local en este PC', d: 'Datos en datos_ge/ y código en app/; R2/S3 como destino de nube en fase 5, no requisito para IA.' },
+      { t: 'Códigos TIPO-MÓDULO-NN', d: 'Convención de la presentación: PO-SST-01, FO-SST-01; versión y vigencia en metadatos.' },
+      { t: 'Un solo rol en el MVP', d: 'Administrador con todos los permisos, usuarios nominales y auditoría; segmentación después.' },
+      { t: 'IA: SiliconFlow · DeepSeek V4.1 Flash', d: 'Multimodal, contexto 1M, salida JSON y tool calling; la IA propone y el humano autoriza.' },
+      { t: 'Markdown canónico versionado', d: 'Versiones inmutables v0001, v0002…; PDF/DOCX serán derivados.' },
+      { t: '7 bloques + módulos activables', d: '01_Administracion … 07_Archivo, sin carpetas vacías “para igualar”; el estado va en el metadato.' },
+      { t: 'Videos fuera de la IA de texto', d: '110 videos (3,95 GB) se indexan solo por metadatos.' }
+    ],
+    comparativa: [
+      { label: 'Archivos', lt: '439', sgi: '7.396', ltN: 439, sgiN: 7396 },
+      { label: 'Peso (GB)', lt: '1,30', sgi: '7,83', ltN: 1.30, sgiN: 7.83 },
+      { label: 'Carpetas vacías', lt: '11', sgi: '319', ltN: 11, sgiN: 319 },
+      { label: 'Grupos duplicados exactos', lt: '11', sgi: '1.120', ltN: 11, sgiN: 1120 },
+      { label: 'Grupos de nombres repetidos', lt: '22', sgi: '1.054', ltN: 22, sgiN: 1054 },
+      { label: 'Videos', lt: '14', sgi: '96', ltN: 14, sgiN: 96 },
+      { label: 'Obsoletos candidatos', lt: '17', sgi: '662', ltN: 17, sgiN: 662 }
+    ],
+    bitacora: [
+      { fecha: '17 dic · 09:00', titulo: 'Línea base y plan', texto: 'Análisis de la presentación (2.895 archivos, 7 bloques, flujo de 7 pasos del agente) y plan completo del MVP en 22 documentos.' },
+      { fecha: '17 dic · 11:50', titulo: 'Datos reales extraídos', texto: '5 ZIP movidos a datos_ge/zips y extraídos en datos_ge/extraido: 439 + 7.396 archivos con manifiestos SHA-256.' },
+      { fecha: '17 dic · 12:00', titulo: 'App base + flujo SST', texto: 'Core, login, panel, ficha de empresa, expediente SST de 9 etapas y pantalla de inventario; flujo completo probado por HTTP.' },
+      { fecha: '17 dic · 12:05', titulo: 'Inventario y pruebas', texto: 'Escaneo real de ambas empresas con CSV y línea base; 17 pruebas PASS; 0 FK y 0 ENUM en el esquema.' },
+      { fecha: '17 dic · 12:25', titulo: 'Seguimiento con el cliente', texto: 'Página interactiva We Are SST para compartir avance, pendientes y decisiones; publicada como sitio estático.' }
+    ]
+  };
+
+  const KPIS = [
+    { id: 'fases', icon: 'layers', label: 'Fases completadas', sub: 'de 6 fases', computed: true },
+    { id: 'pasos', icon: 'check', label: 'Pasos completados', sub: 'del plan', computed: true },
+    { id: 'archivos', icon: 'folder', label: 'Archivos inventariados', value: 7835, sub: 'La Taperia 439 · SGI 7.396' },
+    { id: 'peso', icon: 'archive', label: 'Datos procesados', value: 9.13, decimals: 2, suffix: ' GB', sub: '1,30 GB + 7,83 GB' },
+    { id: 'pruebas', icon: 'target', label: 'Pruebas automatizadas', value: 17, suffix: ' PASS', sub: '0 fallos · catálogo, BD, sin FK/ENUM' },
+    { id: 'dups', icon: 'clock', label: 'Duplicados exactos', value: 1131, sub: 'grupos por SHA-256 (11 + 1.120)' },
+    { id: 'videos', icon: 'spark', label: 'Videos detectados', value: 110, sub: '3,95 GB · fuera de la IA de texto' },
+    { id: 'obsoletos', icon: 'shield', label: 'Obsoletos candidatos', value: 679, sub: '17 La Taperia · 662 SGI' }
+  ];
+
+  const ICONS = {
+    check: 'M20 6 9 17l-5-5',
+    lock: 'M7 11V7a5 5 0 0 1 10 0v4M5 11h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2z',
+    undo: 'M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3',
+    chevron: 'm6 9 6 6 6-6',
+    spark: 'M12 2v4m0 12v4M4.9 4.9l2.8 2.8m8.6 8.6 2.8 2.8M2 12h4m12 0h4M4.9 19.1l2.8-2.8m8.6-8.6 2.8-2.8',
+    layers: 'm12 2 10 5-10 5L2 7l10-5zM2 12l10 5 10-5M2 17l10 5 10-5',
+    folder: 'M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z',
+    archive: 'M3 4h18v4H3zM5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8M10 12h4',
+    target: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+    clock: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 6v6l4 2',
+    shield: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',
+    building: 'M4 22V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v18M15 9h4a1 1 0 0 1 1 1v12M8 7h3M8 11h3M8 15h3M8 19h3',
+    file: 'M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zM14 2v6h6M8 13h8M8 17h8',
+    bot: 'M12 8V4H8M4 8h16a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM9 14h.01M15 14h.01M9 18h6',
+    rocket: 'M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2 0-2.8-.8-.8-2.2-.8-3 .8zM12 15l-3-3a22 22 0 0 1 2-3.9A12.5 12.5 0 0 1 21.5 2.5c0 5-1.8 8.5-5.6 10.5-.8.4-2 1.4-3.9 2zM9 12H5s.5-2.5 2-3.5c1.7-1.1 4.5-1 4.5-1M12 15v4s2.5-.5 3.5-2c1.1-1.7 1-4.5 1-4.5',
+    refresh: 'M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5',
+    copy: 'M9 9h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V11a2 2 0 0 1 2-2zM5 15H4a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v1',
+    sun: 'M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2m0 18v2M4.2 4.2l1.4 1.4m12.8 12.8 1.4 1.4M1 12h2m18 0h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4',
+    moon: 'M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z',
+    alert: 'M12 9v4M12 17h.01M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z',
+    arrow: 'M5 12h14M13 6l6 6-6 6'
+  };
+
+  function icon(name, size) {
+    const s = size || 18;
+    return '<svg class="ico" width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (ICONS[name] || '') + '"/></svg>';
+  }
+
+  /* ============================================================
+     ESTADO Y PERSISTENCIA
+     ============================================================ */
+  const STORE_KEY = 'we-are-sst:seguimiento:v1';
+  const phases = PROYECTO.fases;
+  const totalSteps = phases.reduce(function (a, p) { return a + p.pasos.length; }, 0);
+  const initialHechos = {};
+  phases.forEach(function (p) { initialHechos[p.id] = p.hechosIniciales; });
+
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let state = {
+    hechos: Object.assign({}, initialHechos),
+    cliente: {},
+    theme: 'dark'
+  };
+  let expanded = {};
+  let kpiAnimated = false;
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORE_KEY);
+      if (!raw) return;
+      const saved = JSON.parse(raw);
+      if (saved && saved.hechos) {
+        phases.forEach(function (p) {
+          const v = parseInt(saved.hechos[p.id], 10);
+          if (!isNaN(v)) state.hechos[p.id] = Math.max(0, Math.min(p.pasos.length, v));
+        });
+      }
+      if (saved && saved.cliente) {
+        PROYECTO.cliente.forEach(function (_, i) { state.cliente[i] = !!saved.cliente[i]; });
+      }
+      if (saved && (saved.theme === 'light' || saved.theme === 'dark')) state.theme = saved.theme;
+    } catch (e) { /* almacenamiento no disponible o corrupto */ }
+  }
+  function saveState() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    } catch (e) { /* modo privado / sin storage */ }
+  }
+
+  function isOpen(i) {
+    if (i <= 0) return true;
+    const prev = phases[i - 1];
+    return isDonePhase(prev) || !!phases[i].abiertaInicial;
+  }
+  function isDonePhase(p) { return state.hechos[p.id] >= p.pasos.length; }
+  function donePhases() { return phases.filter(isDonePhase).length; }
+  function totalDone() { return phases.reduce(function (a, p) { return a + state.hechos[p.id]; }, 0); }
+  function pct() { return totalSteps ? totalDone() / totalSteps : 0; }
+  function fmtInt(n) { return Math.round(n).toLocaleString('es-CO'); }
+
+  /* ============================================================
+     TOASTS Y CONFETI
+     ============================================================ */
+  const toastWrap = document.getElementById('toastWrap');
+  function toast(msg, type) {
+    const el = document.createElement('div');
+    el.className = 'toast ' + (type || 'info');
+    el.innerHTML = '<span class="t-ico">' + icon(type === 'warn' ? 'alert' : type === 'unlock' ? 'spark' : type === 'ok' ? 'check' : 'spark', 16) + '</span><span>' + msg + '</span>';
+    toastWrap.appendChild(el);
+    setTimeout(function () {
+      el.classList.add('out');
+      setTimeout(function () { el.remove(); }, 320);
+    }, 3200);
+  }
+
+  const confettiCanvas = document.getElementById('confetti');
+  const cctx = confettiCanvas.getContext('2d');
+  let parts = [];
+  let confettiRunning = false;
+  const COLORS = ['#38bdf8', '#8b5cf6', '#f472b6', '#fbbf24', '#34d399', '#fb923c', '#ffffff'];
+  function sizeConfetti() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    confettiCanvas.width = innerWidth * dpr;
+    confettiCanvas.height = innerHeight * dpr;
+    cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function burst(x, y, count) {
+    if (reduced) return;
+    for (let i = 0; i < count; i++) {
+      const ang = Math.random() * Math.PI * 2;
+      const sp = 3 + Math.random() * 9;
+      parts.push({
+        x: x, y: y,
+        vx: Math.cos(ang) * sp,
+        vy: Math.sin(ang) * sp - 4,
+        g: 0.18 + Math.random() * 0.12,
+        w: 5 + Math.random() * 6,
+        h: 4 + Math.random() * 6,
+        rot: Math.random() * Math.PI,
+        vr: (Math.random() - 0.5) * 0.35,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)],
+        life: 1
+      });
+    }
+    if (!confettiRunning) {
+      confettiRunning = true;
+      requestAnimationFrame(tickConfetti);
+    }
+  }
+  function tickConfetti() {
+    cctx.clearRect(0, 0, innerWidth, innerHeight);
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
+      p.vy += p.g; p.vx *= 0.992; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= 0.008;
+      if (p.life <= 0 || p.y > innerHeight + 40) { parts.splice(i, 1); continue; }
+      cctx.save();
+      cctx.translate(p.x, p.y);
+      cctx.rotate(p.rot);
+      cctx.globalAlpha = Math.max(0, Math.min(1, p.life));
+      cctx.fillStyle = p.color;
+      cctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      cctx.restore();
+    }
+    if (parts.length > 0) {
+      requestAnimationFrame(tickConfetti);
+    } else {
+      confettiRunning = false;
+      cctx.clearRect(0, 0, innerWidth, innerHeight);
+    }
+  }
+  function celebrate() {
+    if (reduced) return;
+    const w = innerWidth, h = innerHeight;
+    burst(w * 0.5, h * 0.32, 130);
+    setTimeout(function () { burst(w * 0.18, h * 0.4, 80); burst(w * 0.82, h * 0.4, 80); }, 180);
+    setTimeout(function () { burst(w * 0.35, h * 0.25, 70); burst(w * 0.65, h * 0.25, 70); }, 420);
+  }
+
+  /* ============================================================
+     RENDER: HERO + KPIs
+     ============================================================ */
+  const ringFg = document.getElementById('ringFg');
+  const CIRC = 2 * Math.PI * 78;
+
+  function setKpiText(id, text) {
+    const el = document.querySelector('[data-kpi="' + id + '"]');
+    if (el) el.textContent = text;
+  }
+  function fmtValue(v, decimals, suffix) {
+    const n = Number(v);
+    const s = decimals ? n.toLocaleString('es-CO', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) : fmtInt(n);
+    return s + (suffix || '');
+  }
+  function animateNumber(el, target, decimals, suffix, done) {
+    if (reduced) { el.textContent = fmtValue(target, decimals, suffix); if (done) done(); return; }
+    const t0 = performance.now();
+    const dur = 1100;
+    function step(now) {
+      const p = Math.min(1, (now - t0) / dur);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = fmtValue(target * eased, decimals, suffix);
+      if (p < 1) requestAnimationFrame(step);
+      else { el.textContent = fmtValue(target, decimals, suffix); if (done) done(); }
+    }
+    requestAnimationFrame(step);
+  }
+
+  function buildKpis() {
+    const grid = document.getElementById('kpiGrid');
+    grid.innerHTML = KPIS.map(function (k, i) {
+      return '<article class="kpi reveal" style="--d:' + (i * 55) + 'ms">' +
+        '<div class="kpi-ico">' + icon(k.icon, 19) + '</div>' +
+        '<div class="kpi-num" data-kpi="' + k.id + '">' + (k.computed ? '—' : '0') + '</div>' +
+        '<div class="kpi-label">' + k.label + '</div>' +
+        '<div class="kpi-sub">' + (k.sub || '') + '</div>' +
+        '</article>';
+    }).join('');
+  }
+
+  function updateHero() {
+    const p = pct();
+    ringFg.style.strokeDasharray = CIRC.toFixed(2);
+    ringFg.style.strokeDashoffset = (CIRC * (1 - p)).toFixed(2);
+    document.getElementById('heroPct').textContent = Math.round(p * 100) + '%';
+    document.getElementById('ringDone').textContent = totalDone();
+    document.getElementById('ringTotal').textContent = totalSteps;
+    document.getElementById('ringPend').textContent = totalSteps - totalDone();
+    document.getElementById('globalBar').style.width = (p * 100).toFixed(1) + '%';
+
+    document.getElementById('miniFases').textContent = donePhases() + '/' + phases.length;
+    document.getElementById('miniPasos').textContent = totalDone() + '/' + totalSteps;
+    const recibidos = PROYECTO.cliente.filter(function (_, i) { return state.cliente[i]; }).length;
+    document.getElementById('miniCliente').textContent = recibidos + '/' + PROYECTO.cliente.length;
+
+    let next = null;
+    for (let i = 0; i < phases.length; i++) {
+      if (isOpen(i) && !isDonePhase(phases[i])) {
+        const ph = phases[i];
+        next = 'F' + ph.numero + ' · ' + ph.pasos[state.hechos[ph.id]].t;
+        break;
+      }
+    }
+    if (!next) next = donePhases() === phases.length ? '🎉 ¡Todo el plan completado!' : 'Sin pasos pendientes en fases abiertas';
+    document.getElementById('nextMilestone').textContent = next;
+  }
+
+  function updateKpis() {
+    setKpiText('fases', donePhases() + '/' + phases.length);
+    setKpiText('pasos', totalDone() + '/' + totalSteps);
+    KPIS.forEach(function (k) {
+      if (k.computed) return;
+      const el = document.querySelector('[data-kpi="' + k.id + '"]');
+      if (!el) return;
+      if (!kpiAnimated) {
+        animateNumber(el, k.value, k.decimals || 0, k.suffix || '');
+      } else {
+        el.textContent = fmtValue(k.value, k.decimals || 0, k.suffix || '');
+      }
+    });
+    kpiAnimated = true;
+  }
+
+  /* ============================================================
+     RENDER: FASES
+     ============================================================ */
+  function renderPhases() {
+    const wrap = document.getElementById('phases');
+    wrap.innerHTML = phases.map(function (p, pi) {
+      const open = isOpen(pi);
+      const done = isDonePhase(p);
+      const h = state.hechos[p.id];
+      const cls = done ? 'done' : open ? 'active' : 'locked';
+      const stateLabel = done ? 'Completada' : open ? 'En curso' : 'Bloqueada';
+      const stateIcon = done ? 'check' : open ? 'spark' : 'lock';
+      const isExp = !!expanded[p.id];
+
+      const stepsHtml = p.pasos.map(function (s, si) {
+        let st, tag, ico, aria;
+        if (si < h) { st = 'done'; tag = 'Hecho'; ico = icon('check', 14); aria = 'Hecho. Clic para deshacer desde aquí.'; }
+        else if (open && si === h) { st = 'current'; tag = 'En curso'; ico = '<span style="width:7px;height:7px;border-radius:50%;background:currentColor;display:block"></span>'; aria = 'En curso. Clic para marcar como hecho.'; }
+        else { st = 'locked'; tag = 'Bloqueado'; ico = icon('lock', 13); aria = 'Bloqueado.'; }
+        return '<button type="button" class="step ' + st + '" data-phase="' + p.id + '" data-step="' + si + '" style="--i:' + si + '" aria-label="' + s.t + ' · ' + aria + '">' +
+          '<span class="step-ico">' + ico + '</span>' +
+          '<span class="step-txt"><span class="step-t">' + s.t + '</span><span class="step-d">' + s.d + '</span></span>' +
+          '<span class="step-tag">' + tag + '</span></button>';
+      }).join('');
+
+      let note = '';
+      if (!open) {
+        const prev = phases[pi - 1];
+        note = '<div class="phase-note">' + icon('lock', 15) + '<span>Se desbloquea al completar la <b>Fase ' + prev.numero + ' · ' + prev.nombre + '</b>.</span></div>';
+      } else if (!done) {
+        note = '<div class="phase-note">' + icon('arrow', 15) + '<span>Marca el paso <b>En curso</b> cuando esté hecho: se guardará el avance y se desbloqueará el siguiente.</span></div>';
+      }
+
+      return '<article class="phase ' + cls + (isExp ? ' open' : '') + '" id="' + p.id + '">' +
+        '<button type="button" class="phase-head" data-toggle-phase="' + p.id + '" aria-expanded="' + (isExp ? 'true' : 'false') + '" aria-controls="body-' + p.id + '">' +
+          '<span class="phase-num">' + (done ? icon('check', 20) : (open ? String(p.numero) : icon('lock', 18))) + '</span>' +
+          '<span class="phase-title"><h3>' + (p.numero === 0 ? 'Fase 0 · ' : 'Fase ' + p.numero + ' · ') + p.nombre + '</h3><p>' + p.resumen + '</p>' +
+            '<span class="phase-progress"><span class="pbar"><i style="width:' + (h / p.pasos.length * 100) + '%"></i></span><span class="phase-count">' + h + ' de ' + p.pasos.length + ' pasos</span></span>' +
+          '</span>' +
+          '<span class="phase-state">' + icon(stateIcon, 13) + ' ' + stateLabel + '</span>' +
+          '<span class="chev">' + icon('chevron', 18) + '</span>' +
+        '</button>' +
+        '<div class="phase-body" id="body-' + p.id + '">' + note + '<div class="steps">' + stepsHtml + '</div></div>' +
+      '</article>';
+    }).join('');
+  }
+
+  /* ============================================================
+     RENDER: AHORA MISMO
+     ============================================================ */
+  function renderNow() {
+    const el = document.getElementById('nowList');
+    const items = [];
+    phases.forEach(function (p, pi) {
+      if (!isOpen(pi) || isDonePhase(p)) return;
+      const s = p.pasos[state.hechos[p.id]];
+      items.push('<div class="now-item"><span class="now-dot"></span><span class="now-txt"><span class="ph">Fase ' + p.numero + ' · ' + p.nombre + '</span><span class="st">' + s.t + '</span></span><button type="button" class="btn btn-sm now-go" data-goto="' + p.id + '">Ir ' + icon('arrow', 14) + '</button></div>');
+    });
+    if (!items.length) {
+      el.innerHTML = '<div class="now-item"><span class="now-dot" style="background:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 22%,transparent)"></span><span class="now-txt"><span class="ph">Al día</span><span class="st">No hay pasos pendientes en las fases abiertas. ' + (donePhases() === phases.length ? '¡Proyecto completado!' : 'Completa la fase en curso para desbloquear la siguiente.') + '</span></span></div>';
+    }
+    el.innerHTML = items.join('');
+  }
+
+  /* ============================================================
+     RENDER: PENDIENTE DEL CLIENTE + DECISIONES + DATOS + BITÁCORA
+     ============================================================ */
+  function renderAsks() {
+    const el = document.getElementById('askList');
+    el.innerHTML = PROYECTO.cliente.map(function (a, i) {
+      const done = !!state.cliente[i];
+      return '<button type="button" class="ask' + (done ? ' done' : '') + '" data-ask="' + i + '" aria-pressed="' + (done ? 'true' : 'false') + '">' +
+        '<span class="ask-ico">' + icon(done ? 'check' : 'clock', 13) + '</span>' +
+        '<span class="ask-txt"><span class="ask-t">' + a.t + '</span><span class="ask-d">' + a.d + '</span></span>' +
+        '<span class="ask-tag">' + (done ? 'Recibido' : 'Pendiente') + '</span></button>';
+    }).join('');
+    const rec = PROYECTO.cliente.filter(function (_, i) { return state.cliente[i]; }).length;
+    document.getElementById('askCount').textContent = rec + ' de ' + PROYECTO.cliente.length + ' recibidos';
+  }
+
+  function renderStatic() {
+    document.getElementById('fechaTxt').textContent = PROYECTO.actualizado;
+    document.getElementById('decisions').innerHTML = PROYECTO.decisiones.map(function (d) {
+      return '<div class="decision"><b>' + d.t + '</b><span>' + d.d + '</span></div>';
+    }).join('');
+
+    document.getElementById('cmpBody').innerHTML = PROYECTO.comparativa.map(function (r) {
+      const max = Math.max(r.ltN, r.sgiN);
+      const wl = Math.max(2, Math.round(r.ltN / max * 100));
+      const ws = Math.max(2, Math.round(r.sgiN / max * 100));
+      return '<tr><td>' + r.label + '</td>' +
+        '<td class="barcell"><span class="num">' + r.lt + '</span><span class="mbar lt"><i style="width:' + wl + '%"></i></span></td>' +
+        '<td class="barcell"><span class="num">' + r.sgi + '</span><span class="mbar"><i style="width:' + ws + '%"></i></span></td></tr>';
+    }).join('');
+
+    document.getElementById('timeline').innerHTML = PROYECTO.bitacora.map(function (b) {
+      return '<li><span class="tl-dot"></span><span class="tl-date">' + b.fecha + '</span><span class="tl-title">' + b.titulo + '</span><span class="tl-text">' + b.texto + '</span></li>';
+    }).join('');
+  }
+
+  /* ============================================================
+     INTERACCIÓN
+     ============================================================ */
+  function setTheme() {
+    document.documentElement.dataset.theme = state.theme;
+    const btn = document.getElementById('themeBtn');
+    btn.innerHTML = icon(state.theme === 'dark' ? 'sun' : 'moon', 18);
+    btn.title = state.theme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro';
+  }
+
+  function findPhase(pi) { return phases[pi]; }
+  function phaseIndexOf(id) { return phases.findIndex(function (p) { return p.id === id; }); }
+
+  function shakeEl(el) {
+    if (!el) return;
+    el.classList.remove('shake');
+    void el.offsetWidth;
+    el.classList.add('shake');
+  }
+
+  function onStepClick(id, idx, el) {
+    const pi = phaseIndexOf(id);
+    const p = findPhase(pi);
+    if (!p) return;
+    const h = state.hechos[p.id];
+
+    if (!isOpen(pi)) {
+      shakeEl(el);
+      const prev = phases[pi - 1];
+      toast('Completa la Fase ' + prev.numero + ' (' + prev.nombre + ') para desbloquear esta.', 'warn');
+      return;
+    }
+    if (idx < h) {
+      if (!confirm('¿Deshacer “' + p.pasos[idx].t + '” y los pasos posteriores de esta fase?')) return;
+      state.hechos[p.id] = idx;
+      saveState();
+      render();
+      toast('Paso desmarcado. El avance se actualizó.', 'info');
+      return;
+    }
+    if (idx !== h) {
+      shakeEl(el);
+      toast('Completa los pasos anteriores de esta fase.', 'warn');
+      return;
+    }
+
+    const opensBefore = phases.map(function (_, i) { return isOpen(i); });
+    const wasDone = isDonePhase(p);
+    const rect = el.getBoundingClientRect();
+    state.hechos[p.id] = h + 1;
+    saveState();
+    render();
+
+    const opensAfter = phases.map(function (_, i) { return isOpen(i); });
+    const nowDone = isDonePhase(p);
+    const cx = Math.max(20, Math.min(innerWidth - 20, rect.left + Math.min(rect.width / 2, 260)));
+    const cy = Math.max(20, Math.min(innerHeight - 20, rect.top + Math.min(rect.height / 2, 40)));
+    burst(cx, cy, nowDone ? 110 : 34);
+    toast(p.pasos[idx].t, 'ok');
+
+    if (nowDone && !wasDone) {
+      let unlocked = null;
+      phases.forEach(function (q, qi) {
+        if (qi > pi && opensAfter[qi] && !opensBefore[qi] && isDonePhase(phases[qi - 1])) {
+          if (!unlocked) unlocked = q;
+        }
+      });
+      if (unlocked) {
+        expanded[unlocked.id] = true;
+        renderPhases();
+        setTimeout(function () {
+          if (!reduced) {
+            burst(innerWidth * 0.18, innerHeight * 0.38, 80);
+            burst(innerWidth * 0.82, innerHeight * 0.38, 80);
+          }
+          toast('🔓 Fase ' + unlocked.numero + ' desbloqueada: ' + unlocked.nombre, 'unlock');
+        }, 320);
+      } else {
+        toast('🎉 Fase completada: ' + p.nombre, 'unlock');
+      }
+      if (donePhases() === phases.length) {
+        setTimeout(function () {
+          celebrate();
+          toast('🏆 ¡Todo el plan completado!', 'unlock');
+        }, 450);
+      }
+    }
+  }
+
+  function onAskToggle(i, el) {
+    const was = !!state.cliente[i];
+    state.cliente[i] = !was;
+    saveState();
+    renderAsks();
+    updateHero();
+    const allDone = PROYECTO.cliente.every(function (_, k) { return state.cliente[k]; });
+    if (!was) {
+      burst(window.innerWidth - 120, window.innerHeight - 80, 10);
+      if (allDone) {
+        celebrate();
+        toast('✨ Todo lo pendiente del cliente está recibido', 'unlock');
+      }
+    }
+  }
+
+  function resetAll() {
+    if (!confirm('¿Restablecer el avance al estado real de hoy y limpiar las marcas del cliente?')) return;
+    state.hechos = Object.assign({}, initialHechos);
+    state.cliente = {};
+    saveState();
+    render();
+    toast('Avance restablecido al estado real.', 'info');
+  }
+
+  function demoComplete() {
+    phases.forEach(function (p) { state.hechos[p.id] = p.pasos.length; });
+    expanded = {};
+    phases.forEach(function (p) { expanded[p.id] = false; });
+    saveState();
+    render();
+    celebrate();
+    toast('Modo demo: todas las fases completadas ✨ Usa “Restablecer” para volver al avance real.', 'unlock');
+  }
+
+  async function copySummary() {
+    const nd = donePhases(), td = totalDone(), pc = Math.round(pct() * 100);
+    const lines = [
+      'We Are SST · Seguimiento del proyecto (' + PROYECTO.actualizado + ')',
+      'Avance: ' + td + '/' + totalSteps + ' pasos (' + pc + '%) · ' + nd + '/' + phases.length + ' fases completadas'
+    ];
+    phases.forEach(function (p, pi) {
+      const st = isDonePhase(p) ? 'completada' : isOpen(pi) ? 'en curso' : 'bloqueada';
+      lines.push('Fase ' + p.numero + ' · ' + p.nombre + ': ' + state.hechos[p.id] + '/' + p.pasos.length + ' (' + st + ')');
+    });
+    const next = document.getElementById('nextMilestone').textContent;
+    lines.push('Próximo hito: ' + next);
+    const rec = PROYECTO.cliente.filter(function (_, i) { return state.cliente[i]; }).length;
+    lines.push('Pendiente del cliente: ' + rec + '/' + PROYECTO.cliente.length + ' recibidos');
+    const text = lines.join('\n');
+    try {
+      await navigator.clipboard.writeText(text);
+      toast('Resumen copiado al portapapeles', 'ok');
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); toast('Resumen copiado al portapapeles', 'ok'); }
+      catch (e2) { toast('No se pudo copiar automáticamente', 'warn'); }
+      ta.remove();
+    }
+  }
+
+  /* ============================================================
+     EVENTOS
+     ============================================================ */
+  document.addEventListener('click', function (ev) {
+    const t = ev.target;
+    if (!(t instanceof Element)) return;
+
+    const toggle = t.closest('[data-toggle-phase]');
+    if (toggle) {
+      const id = toggle.getAttribute('data-toggle-phase');
+      expanded[id] = !expanded[id];
+      renderPhases();
+      return;
+    }
+    const step = t.closest('[data-step]');
+    if (step) {
+      onStepClick(step.getAttribute('data-phase'), parseInt(step.getAttribute('data-step'), 10), step);
+      return;
+    }
+    const go = t.closest('[data-goto]');
+    if (go) {
+      const id = go.getAttribute('data-goto');
+      expanded[id] = true;
+      renderPhases();
+      const card = document.getElementById(id);
+      if (card) card.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+      return;
+    }
+    const ask = t.closest('[data-ask]');
+    if (ask) {
+      onAskToggle(parseInt(ask.getAttribute('data-ask'), 10), ask);
+      return;
+    }
+    if (t.closest('#themeBtn')) {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState(); setTheme();
+      return;
+    }
+    if (t.closest('#copyBtn')) { copySummary(); return; }
+    if (t.closest('#resetBtn')) { resetAll(); return; }
+    if (t.closest('#demoBtn')) { demoComplete(); return; }
+  });
+
+  /* ============================================================
+     REVELADO AL SCROLL
+     ============================================================ */
+  let io = null;
+  function setupReveal() {
+    if (!('IntersectionObserver' in window) || reduced) {
+      document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+      return;
+    }
+    io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  }
+
+  /* ============================================================
+     FONDO DE PARTÍCULAS
+     ============================================================ */
+  function setupBg() {
+    const cv = document.getElementById('bgCanvas');
+    if (!cv || reduced) return;
+    const ctx = cv.getContext('2d');
+    let w = 0, h = 0, dpr = 1, stars = [];
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = innerWidth; h = innerHeight;
+      cv.width = w * dpr; cv.height = h * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.min(60, Math.round(w * h / 26000));
+      stars = [];
+      for (let i = 0; i < n; i++) {
+        stars.push({ x: Math.random() * w, y: Math.random() * h, r: 0.6 + Math.random() * 1.6, vx: (Math.random() - 0.5) * 0.22, vy: (Math.random() - 0.5) * 0.22, a: 0.15 + Math.random() * 0.35 });
+      }
+    }
+    function frame() {
+      ctx.clearRect(0, 0, w, h);
+      const light = document.documentElement.dataset.theme === 'light';
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        s.x += s.vx; s.y += s.vy;
+        if (s.x < -10) s.x = w + 10; if (s.x > w + 10) s.x = -10;
+        if (s.y < -10) s.y = h + 10; if (s.y > h + 10) s.y = -10;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fillStyle = light ? 'rgba(14,143,199,' + (s.a * 0.55) + ')' : 'rgba(140,200,255,' + s.a + ')';
+        ctx.fill();
+        for (let j = i + 1; j < stars.length; j++) {
+          const o = stars[j];
+          const dx = s.x - o.x, dy = s.y - o.y;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < 130 * 130) {
+            ctx.beginPath();
+            ctx.moveTo(s.x, s.y); ctx.lineTo(o.x, o.y);
+            ctx.strokeStyle = light ? 'rgba(14,143,199,' + (0.07 * (1 - d2 / 16900)) + ')' : 'rgba(120,190,255,' + (0.11 * (1 - d2 / 16900)) + ')';
+            ctx.lineWidth = 1; ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+    resize();
+    window.addEventListener('resize', function () { resize(); sizeConfetti(); });
+    requestAnimationFrame(frame);
+  }
+
+  /* ============================================================
+     INICIALIZACIÓN
+     ============================================================ */
+  function render() {
+    updateHero();
+    updateKpis();
+    renderPhases();
+    renderNow();
+    renderAsks();
+  }
+
+  function init() {
+    loadState();
+    setTheme();
+    document.getElementById('copyBtn').innerHTML = icon('copy', 18);
+    renderStatic();
+    buildKpis();
+    phases.forEach(function (p, i) {
+      expanded[p.id] = i > 0 && isOpen(i) && i !== phases.length - 1 ? true : false;
+    });
+    // Fases abiertas e incompletas se muestran expandidas; f0 y bloqueadas cerradas.
+    expanded = {};
+    phases.forEach(function (p, i) {
+      expanded[p.id] = isOpen(i) && !isDonePhase(p) && i <= 2;
+    });
+    render();
+    setupReveal();
+    setupBg();
+    sizeConfetti();
+  }
+
+  window.addEventListener('resize', sizeConfetti);
+  init();
+})();
+</script>
+</body>
+</html>
