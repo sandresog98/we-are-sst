@@ -189,6 +189,8 @@ section.block { padding: 56px 0 12px; scroll-margin-top: 78px; }
 
 /* ----- Fases ----- */
 .phase-toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+.readonly-pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--panel); font-size: .76rem; font-weight: 700; color: var(--ink-2); }
+.readonly-pill::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent); }
 .legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .8rem; color: var(--muted); margin-left: auto; }
 .legend span { display: inline-flex; align-items: center; gap: 6px; }
 .lg-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
@@ -235,9 +237,10 @@ section.block { padding: 56px 0 12px; scroll-margin-top: 78px; }
 @media (max-width: 700px) { .phase-body { padding: 0 14px 16px; } }
 .phase-note { font-size: .84rem; color: var(--muted); padding: 10px 12px; border-radius: 11px; background: color-mix(in srgb, var(--ink) 5%, transparent); border: 1px dashed var(--line); margin-bottom: 12px; display: flex; gap: 8px; align-items: flex-start; }
 .steps { display: flex; flex-direction: column; gap: 7px; }
-.step { width: 100%; display: flex; align-items: flex-start; gap: 12px; text-align: left; padding: 11px 13px; border-radius: 13px; border: 1px solid var(--line); background: color-mix(in srgb, var(--panel-solid) 55%, transparent); transition: transform .22s var(--ease), border-color .22s, background .22s, opacity .22s; animation: stepIn .42s var(--ease) both; animation-delay: calc(var(--i, 0) * 45ms); }
+.step { width: 100%; display: flex; align-items: flex-start; gap: 12px; text-align: left; padding: 11px 13px; border-radius: 13px; border: 1px solid var(--line); background: color-mix(in srgb, var(--panel-solid) 55%, transparent); cursor: default; transition: border-color .22s, background .22s, opacity .22s; animation: stepIn .42s var(--ease) both; animation-delay: calc(var(--i, 0) * 45ms); }
 @keyframes stepIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-.step:hover { transform: translateX(3px); border-color: var(--line-2); }
+.step.done:hover { border-color: color-mix(in srgb, var(--green) 42%, var(--line)); }
+.step.current:hover { border-color: color-mix(in srgb, var(--accent) 70%, var(--line)); }
 .step-ico { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; margin-top: 1px; border: 1.6px solid var(--line-2); color: var(--muted); transition: .25s; }
 .step-txt { flex: 1; min-width: 0; }
 .step-t { display: block; font-weight: 700; font-size: .92rem; line-height: 1.35; }
@@ -253,11 +256,8 @@ section.block { padding: 56px 0 12px; scroll-margin-top: 78px; }
 .step.current .step-ico { border-color: var(--accent); color: var(--accent); box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); animation: stepPing 1.9s infinite; }
 @keyframes stepPing { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 45%, transparent); } 70% { box-shadow: 0 0 0 8px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
 .step.current .step-tag { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
-.step.current:hover { transform: translateX(3px) translateY(-1px); }
-.step.locked { opacity: .52; cursor: not-allowed; }
-.step.locked:hover { transform: none; }
+.step.locked { opacity: .52; }
 .step.locked .step-tag { background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--muted); }
-.step.shake { animation: shake .35s; }
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .7s var(--ease); transition-delay: var(--d, 0ms); }
 .reveal.in { opacity: 1; transform: none; }
 
@@ -276,14 +276,14 @@ section.block { padding: 56px 0 12px; scroll-margin-top: 78px; }
 .now-txt .st { display: block; font-weight: 700; font-size: .9rem; line-height: 1.3; }
 .now-go { flex: none; }
 .asks { display: flex; flex-direction: column; gap: 8px; }
-.ask { width: 100%; display: flex; align-items: flex-start; gap: 11px; padding: 11px 12px; border-radius: 13px; border: 1px solid var(--line); background: color-mix(in srgb, var(--panel-solid) 55%, transparent); text-align: left; transition: .25s var(--ease); }
-.ask:hover { transform: translateY(-2px); border-color: var(--line-2); }
+.ask { width: 100%; display: flex; align-items: flex-start; gap: 11px; padding: 11px 12px; border-radius: 13px; border: 1px solid var(--line); background: color-mix(in srgb, var(--panel-solid) 55%, transparent); text-align: left; cursor: default; }
 .ask-ico { flex: none; width: 24px; height: 24px; border-radius: 8px; border: 1.6px solid var(--line-2); display: grid; place-items: center; color: var(--muted); margin-top: 1px; transition: .25s; }
 .ask-txt { flex: 1; min-width: 0; }
 .ask-t { display: block; font-weight: 700; font-size: .89rem; line-height: 1.35; }
 .ask-d { display: block; font-size: .79rem; color: var(--muted); margin-top: 2px; line-height: 1.4; }
 .ask-tag { flex: none; font-size: .68rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; padding: 4px 8px; border-radius: 999px; background: color-mix(in srgb, var(--amber) 15%, transparent); color: var(--amber); margin-top: 2px; white-space: nowrap; }
 .ask.done { border-color: color-mix(in srgb, var(--green) 32%, var(--line)); background: var(--done-bg); }
+.now-go { display: none; }
 .ask.done .ask-ico { background: linear-gradient(135deg, var(--green), var(--green-2)); border-color: transparent; color: #04150f; }
 .ask.done .ask-tag { background: color-mix(in srgb, var(--green) 16%, transparent); color: var(--green); }
 .ask-count { font-size: .78rem; font-weight: 700; color: var(--muted); }
@@ -320,7 +320,7 @@ section.block { padding: 56px 0 12px; scroll-margin-top: 78px; }
 .tl .tl-text { display: block; font-size: .82rem; color: var(--muted); margin-top: 2px; line-height: 1.45; }
 .note { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; padding: 11px 13px; border-radius: 13px; border: 1px dashed color-mix(in srgb, var(--amber) 45%, var(--line)); background: color-mix(in srgb, var(--amber) 8%, transparent); font-size: .82rem; color: var(--ink-2); line-height: 1.45; }
 
-/* ----- Footer / toasts / confetti ----- */
+/* ----- Footer / toasts ----- */
 footer { margin-top: 70px; padding: 26px 0 40px; border-top: 1px solid var(--line); }
 .foot-in { max-width: 1180px; margin: 0 auto; padding: 0 22px; display: flex; justify-content: space-between; gap: 14px; flex-wrap: wrap; font-size: .82rem; color: var(--muted); }
 #toastWrap { position: fixed; right: 18px; bottom: 18px; z-index: 200; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; pointer-events: none; max-width: min(360px, calc(100vw - 36px)); }
@@ -333,7 +333,6 @@ footer { margin-top: 70px; padding: 26px 0 40px; border-top: 1px solid var(--lin
 .toast.info .t-ico { color: var(--accent); }
 @keyframes toastIn { from { opacity: 0; transform: translateY(12px) scale(.96); } to { opacity: 1; transform: none; } }
 @keyframes toastOut { to { opacity: 0; transform: translateY(8px) scale(.97); } }
-#confetti { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 150; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
   #bgCanvas { display: none; }
@@ -377,7 +376,7 @@ footer { margin-top: 70px; padding: 26px 0 40px; border-top: 1px solid var(--lin
         <div class="hero-cta">
           <a class="btn btn-primary" href="#fases">Ver fases y pasos</a>
           <a class="btn" href="#pendientes">Pendientes del cliente</a>
-          <button class="btn btn-ghost" id="demoBtn" type="button">Modo demo: completar todo</button>
+          <span class="pill"><span class="dot" style="background:var(--accent)"></span> Avance gestionado por We Are</span>
         </div>
         <div class="hero-mini">
           <div class="mini"><span class="k">Fases</span><span class="v" id="miniFases">—</span><span class="s">completadas</span></div>
@@ -424,16 +423,16 @@ footer { margin-top: 70px; padding: 26px 0 40px; border-top: 1px solid var(--lin
   <section class="block wrap" id="fases">
     <div class="sec-head">
       <div>
-        <span class="eyebrow">Roadmap interactivo</span>
+        <span class="eyebrow">Roadmap del proyecto</span>
         <h2>Fases generales</h2>
-        <p>Marca cada paso como hecho para desbloquear el siguiente y la siguiente fase. El avance se guarda en este navegador.</p>
+        <p>Vista compacta del plan. Haz clic en una fase solo para expandir o contraer su detalle; el avance lo actualiza el equipo We Are por código.</p>
       </div>
       <div class="phase-toolbar">
-        <button class="btn btn-sm" id="resetBtn" type="button">Restablecer avance real</button>
+        <span class="readonly-pill">Solo lectura · actualizado por We Are</span>
         <div class="legend" aria-hidden="true">
           <span><i class="lg-dot lg-done"></i> Hecho</span>
           <span><i class="lg-dot lg-cur"></i> En curso</span>
-          <span><i class="lg-dot lg-lock"></i> Bloqueado</span>
+          <span><i class="lg-dot lg-lock"></i> Pendiente / bloqueado</span>
         </div>
       </div>
     </div>
@@ -453,14 +452,14 @@ footer { margin-top: 70px; padding: 26px 0 40px; border-top: 1px solid var(--lin
     <div class="two-col">
       <div class="panel">
         <h3>Ahora mismo</h3>
-        <p class="panel-sub">Pasos en curso de las fases abiertas. Haz clic en “Ir” o directamente en el paso.</p>
+        <p class="panel-sub">Pasos en curso de las fases abiertas.</p>
         <div class="now-list" id="nowList"></div>
       </div>
       <div class="panel">
         <div class="row-between" style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap">
           <div>
             <h3>Pendiente del cliente</h3>
-            <p class="panel-sub">Marca lo que ya te hayan confirmado o entregado.</p>
+            <p class="panel-sub">Estado actual de lo que necesitamos del cliente. Lo actualiza el equipo We Are.</p>
           </div>
           <span class="ask-count" id="askCount">0 de 0 recibidos</span>
         </div>
@@ -471,7 +470,6 @@ footer { margin-top: 70px; padding: 26px 0 40px; border-top: 1px solid var(--lin
       <h3>Decisiones tomadas</h3>
       <p class="panel-sub">Base acordada para el MVP (las plantillas reales se cargan cuando el negocio las comparta).</p>
       <div class="decisions" id="decisions"></div>
-      <div class="note"><span>⚠️</span><span><b>Diferencia a reconciliar:</b> SGI de Colviajes trae <b>7.396 archivos / 7,83 GB</b> en los ZIP reales frente a <b>2.457 archivos / 2,24 GB</b> de la presentación inicial. La Taperia coincide (438 vs 439).</span></div>
     </div>
   </section>
 
@@ -507,12 +505,11 @@ footer { margin-top: 70px; padding: 26px 0 40px; border-top: 1px solid var(--lin
 <footer>
   <div class="foot-in">
     <span><b>We Are SST</b> · Seguimiento del proyecto · página autocontenida y offline.</span>
-    <span>El avance se guarda en este navegador (localStorage).</span>
+    <span>El avance y los pendientes los actualiza el equipo We Are por código.</span>
   </div>
 </footer>
 
 <div id="toastWrap" aria-live="polite" aria-atomic="false"></div>
-<canvas id="confetti" aria-hidden="true"></canvas>
 
 <noscript><div style="padding:20px;text-align:center">Activa JavaScript para ver el seguimiento interactivo.</div></noscript>
 
@@ -622,14 +619,13 @@ footer { margin-top: 70px; padding: 26px 0 40px; border-top: 1px solid var(--lin
       }
     ],
     cliente: [
-      { t: 'Plantillas reales', d: 'Archivos oficiales por tipo documental (DOCX/PDF/XLSX); aún no compartidas. Hay 2–3 provisionales para la demo.' },
-      { t: 'API key de SiliconFlow + presupuesto', d: 'Para DeepSeek V4.1 Flash: clasificación, redacción, comparación, extracción y análisis.' },
-      { t: 'Explicar la diferencia del SGI', d: 'ZIP reales: 7.396 archivos / 7,83 GB frente a 2.457 / 2,24 GB de la presentación (¿históricos, copias u otro universo?).' },
-      { t: 'Matriz estándar ↔ documento ↔ requisito', d: 'Y checklists de requisitos por tipo documental, validados por el especialista SST.' },
-      { t: 'Responsable del cliente que aprueba', d: 'Quién es y cómo se evidencia su aprobación en el MVP (correo, acta, firma).' },
-      { t: 'Validar la regla de obsoletos candidatos', d: '17 en La Taperia y 662 en SGI detectados por nombre/ruta (OBSOLETOS, COPIA, REVISAR, FINAL…).' },
-      { t: 'Retención y datos sensibles', d: 'Años de conservación y tratamiento de exámenes médicos, cédulas y planillas (Ley 1581).' },
-      { t: 'Operación del piloto', d: 'Cuántos usuarios, acceso desde un PC o red local, respaldo de datos_ge/ + base de datos y alcance de Colviajes.' }
+      { t: 'Plantillas reales', d: 'Archivos oficiales por tipo documental (DOCX/PDF/XLSX); aún no compartidas. Hay 2–3 provisionales para la demo.', estado: 'pendiente' },
+      { t: 'API key de SiliconFlow + presupuesto', d: 'Para DeepSeek V4.1 Flash: clasificación, redacción, comparación, extracción y análisis.', estado: 'pendiente' },
+      { t: 'Matriz estándar ↔ documento ↔ requisito', d: 'Y checklists de requisitos por tipo documental, validados por el especialista SST.', estado: 'pendiente' },
+      { t: 'Responsable del cliente que aprueba', d: 'Quién es y cómo se evidencia su aprobación en el MVP (correo, acta, firma).', estado: 'pendiente' },
+      { t: 'Validar la regla de obsoletos candidatos', d: '17 en La Taperia y 662 en SGI detectados por nombre/ruta (OBSOLETOS, COPIA, REVISAR, FINAL…).', estado: 'pendiente' },
+      { t: 'Retención y datos sensibles', d: 'Años de conservación y tratamiento de exámenes médicos, cédulas y planillas (Ley 1581).', estado: 'pendiente' },
+      { t: 'Operación del piloto', d: 'Cuántos usuarios, acceso desde un PC o red local, respaldo de datos_ge/ + base de datos y alcance de Colviajes.', estado: 'pendiente' }
     ],
     decisiones: [
       { t: 'Stack PHP 8.2 + MariaDB 11.8', d: 'Estándar AndApps G3, sin framework ni Composer, sin FK ni ENUM.' },
@@ -651,7 +647,7 @@ footer { margin-top: 70px; padding: 26px 0 40px; border-top: 1px solid var(--lin
       { label: 'Obsoletos candidatos', lt: '17', sgi: '662', ltN: 17, sgiN: 662 }
     ],
     bitacora: [
-      { fecha: '17 dic · 09:00', titulo: 'Línea base y plan', texto: 'Análisis de la presentación (2.895 archivos, 7 bloques, flujo de 7 pasos del agente) y plan completo del MVP en 22 documentos.' },
+      { fecha: '17 dic · 09:00', titulo: 'Línea base y plan', texto: 'Análisis inicial de las carpetas, modelo de 7 bloques + módulos y plan completo del MVP en 22 documentos.' },
       { fecha: '17 dic · 11:50', titulo: 'Datos reales extraídos', texto: '5 ZIP movidos a datos_ge/zips y extraídos en datos_ge/extraido: 439 + 7.396 archivos con manifiestos SHA-256.' },
       { fecha: '17 dic · 12:00', titulo: 'App base + flujo SST', texto: 'Core, login, panel, ficha de empresa, expediente SST de 9 etapas y pantalla de inventario; flujo completo probado por HTTP.' },
       { fecha: '17 dic · 12:05', titulo: 'Inventario y pruebas', texto: 'Escaneo real de ambas empresas con CSV y línea base; 17 pruebas PASS; 0 FK y 0 ENUM en el esquema.' },
@@ -700,133 +696,58 @@ footer { margin-top: 70px; padding: 26px 0 40px; border-top: 1px solid var(--lin
   }
 
   /* ============================================================
-     ESTADO Y PERSISTENCIA
+     ESTADO (SOLO LECTURA) Y PREFERENCIA DE TEMA
+     El avance y los pendientes se editan en este archivo (PROYECTO).
+     La única preferencia local del visitante es el tema claro/oscuro.
      ============================================================ */
-  const STORE_KEY = 'we-are-sst:seguimiento:v1';
+  const THEME_KEY = 'we-are-sst:theme';
   const phases = PROYECTO.fases;
   const totalSteps = phases.reduce(function (a, p) { return a + p.pasos.length; }, 0);
-  const initialHechos = {};
-  phases.forEach(function (p) { initialHechos[p.id] = p.hechosIniciales; });
-
+  const HECHOS = {};
+  phases.forEach(function (p) { HECHOS[p.id] = p.hechosIniciales; });
   const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let state = {
-    hechos: Object.assign({}, initialHechos),
-    cliente: {},
-    theme: 'dark'
-  };
+
+  let theme = 'dark';
   let expanded = {};
   let kpiAnimated = false;
 
-  function loadState() {
+  function loadTheme() {
     try {
-      const raw = localStorage.getItem(STORE_KEY);
-      if (!raw) return;
-      const saved = JSON.parse(raw);
-      if (saved && saved.hechos) {
-        phases.forEach(function (p) {
-          const v = parseInt(saved.hechos[p.id], 10);
-          if (!isNaN(v)) state.hechos[p.id] = Math.max(0, Math.min(p.pasos.length, v));
-        });
-      }
-      if (saved && saved.cliente) {
-        PROYECTO.cliente.forEach(function (_, i) { state.cliente[i] = !!saved.cliente[i]; });
-      }
-      if (saved && (saved.theme === 'light' || saved.theme === 'dark')) state.theme = saved.theme;
-    } catch (e) { /* almacenamiento no disponible o corrupto */ }
+      const t = localStorage.getItem(THEME_KEY);
+      if (t === 'light' || t === 'dark') theme = t;
+    } catch (e) { /* sin storage */ }
   }
-  function saveState() {
-    try {
-      localStorage.setItem(STORE_KEY, JSON.stringify(state));
-    } catch (e) { /* modo privado / sin storage */ }
+  function saveTheme() {
+    try { localStorage.setItem(THEME_KEY, theme); } catch (e) { /* sin storage */ }
   }
 
+  function isDonePhase(p) { return HECHOS[p.id] >= p.pasos.length; }
   function isOpen(i) {
     if (i <= 0) return true;
     const prev = phases[i - 1];
     return isDonePhase(prev) || !!phases[i].abiertaInicial;
   }
-  function isDonePhase(p) { return state.hechos[p.id] >= p.pasos.length; }
   function donePhases() { return phases.filter(isDonePhase).length; }
-  function totalDone() { return phases.reduce(function (a, p) { return a + state.hechos[p.id]; }, 0); }
+  function totalDone() { return phases.reduce(function (a, p) { return a + HECHOS[p.id]; }, 0); }
   function pct() { return totalSteps ? totalDone() / totalSteps : 0; }
   function fmtInt(n) { return Math.round(n).toLocaleString('es-CO'); }
+  function recibidosCliente() {
+    return PROYECTO.cliente.filter(function (a) { return a.estado === 'recibido'; }).length;
+  }
 
   /* ============================================================
-     TOASTS Y CONFETI
+     TOAST (solo para copiar resumen)
      ============================================================ */
   const toastWrap = document.getElementById('toastWrap');
   function toast(msg, type) {
     const el = document.createElement('div');
     el.className = 'toast ' + (type || 'info');
-    el.innerHTML = '<span class="t-ico">' + icon(type === 'warn' ? 'alert' : type === 'unlock' ? 'spark' : type === 'ok' ? 'check' : 'spark', 16) + '</span><span>' + msg + '</span>';
+    el.innerHTML = '<span class="t-ico">' + icon(type === 'ok' ? 'check' : 'spark', 16) + '</span><span>' + msg + '</span>';
     toastWrap.appendChild(el);
     setTimeout(function () {
       el.classList.add('out');
       setTimeout(function () { el.remove(); }, 320);
-    }, 3200);
-  }
-
-  const confettiCanvas = document.getElementById('confetti');
-  const cctx = confettiCanvas.getContext('2d');
-  let parts = [];
-  let confettiRunning = false;
-  const COLORS = ['#38bdf8', '#8b5cf6', '#f472b6', '#fbbf24', '#34d399', '#fb923c', '#ffffff'];
-  function sizeConfetti() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    confettiCanvas.width = innerWidth * dpr;
-    confettiCanvas.height = innerHeight * dpr;
-    cctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
-  function burst(x, y, count) {
-    if (reduced) return;
-    for (let i = 0; i < count; i++) {
-      const ang = Math.random() * Math.PI * 2;
-      const sp = 3 + Math.random() * 9;
-      parts.push({
-        x: x, y: y,
-        vx: Math.cos(ang) * sp,
-        vy: Math.sin(ang) * sp - 4,
-        g: 0.18 + Math.random() * 0.12,
-        w: 5 + Math.random() * 6,
-        h: 4 + Math.random() * 6,
-        rot: Math.random() * Math.PI,
-        vr: (Math.random() - 0.5) * 0.35,
-        color: COLORS[Math.floor(Math.random() * COLORS.length)],
-        life: 1
-      });
-    }
-    if (!confettiRunning) {
-      confettiRunning = true;
-      requestAnimationFrame(tickConfetti);
-    }
-  }
-  function tickConfetti() {
-    cctx.clearRect(0, 0, innerWidth, innerHeight);
-    for (let i = parts.length - 1; i >= 0; i--) {
-      const p = parts[i];
-      p.vy += p.g; p.vx *= 0.992; p.x += p.vx; p.y += p.vy; p.rot += p.vr; p.life -= 0.008;
-      if (p.life <= 0 || p.y > innerHeight + 40) { parts.splice(i, 1); continue; }
-      cctx.save();
-      cctx.translate(p.x, p.y);
-      cctx.rotate(p.rot);
-      cctx.globalAlpha = Math.max(0, Math.min(1, p.life));
-      cctx.fillStyle = p.color;
-      cctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-      cctx.restore();
-    }
-    if (parts.length > 0) {
-      requestAnimationFrame(tickConfetti);
-    } else {
-      confettiRunning = false;
-      cctx.clearRect(0, 0, innerWidth, innerHeight);
-    }
-  }
-  function celebrate() {
-    if (reduced) return;
-    const w = innerWidth, h = innerHeight;
-    burst(w * 0.5, h * 0.32, 130);
-    setTimeout(function () { burst(w * 0.18, h * 0.4, 80); burst(w * 0.82, h * 0.4, 80); }, 180);
-    setTimeout(function () { burst(w * 0.35, h * 0.25, 70); burst(w * 0.65, h * 0.25, 70); }, 420);
+    }, 3000);
   }
 
   /* ============================================================
@@ -841,11 +762,13 @@ footer { margin-top: 70px; padding: 26px 0 40px; border-top: 1px solid var(--lin
   }
   function fmtValue(v, decimals, suffix) {
     const n = Number(v);
-    const s = decimals ? n.toLocaleString('es-CO', { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) : fmtInt(n);
+    const s = decimals
+      ? n.toLocaleString('es-CO', { minimumFractionDigits: decimals, maximumFractionDigits: decimals })
+      : fmtInt(n);
     return s + (suffix || '');
   }
-  function animateNumber(el, target, decimals, suffix, done) {
-    if (reduced) { el.textContent = fmtValue(target, decimals, suffix); if (done) done(); return; }
+  function animateNumber(el, target, decimals, suffix) {
+    if (reduced) { el.textContent = fmtValue(target, decimals, suffix); return; }
     const t0 = performance.now();
     const dur = 1100;
     function step(now) {
@@ -853,7 +776,7 @@ footer { margin-top: 70px; padding: 26px 0 40px; border-top: 1px solid var(--lin
       const eased = 1 - Math.pow(1 - p, 3);
       el.textContent = fmtValue(target * eased, decimals, suffix);
       if (p < 1) requestAnimationFrame(step);
-      else { el.textContent = fmtValue(target, decimals, suffix); if (done) done(); }
+      else el.textContent = fmtValue(target, decimals, suffix);
     }
     requestAnimationFrame(step);
   }
@@ -882,14 +805,13 @@ footer { margin-top: 70px; padding: 26px 0 40px; border-top: 1px solid var(--lin
 
     document.getElementById('miniFases').textContent = donePhases() + '/' + phases.length;
     document.getElementById('miniPasos').textContent = totalDone() + '/' + totalSteps;
-    const recibidos = PROYECTO.cliente.filter(function (_, i) { return state.cliente[i]; }).length;
-    document.getElementById('miniCliente').textContent = recibidos + '/' + PROYECTO.cliente.length;
+    document.getElementById('miniCliente').textContent = recibidosCliente() + '/' + PROYECTO.cliente.length;
 
     let next = null;
     for (let i = 0; i < phases.length; i++) {
       if (isOpen(i) && !isDonePhase(phases[i])) {
         const ph = phases[i];
-        next = 'F' + ph.numero + ' · ' + ph.pasos[state.hechos[ph.id]].t;
+        next = 'F' + ph.numero + ' · ' + ph.pasos[HECHOS[ph.id]].t;
         break;
       }
     }
@@ -904,38 +826,40 @@ footer { margin-top: 70px; padding: 26px 0 40px; border-top: 1px solid var(--lin
       if (k.computed) return;
       const el = document.querySelector('[data-kpi="' + k.id + '"]');
       if (!el) return;
-      if (!kpiAnimated) {
-        animateNumber(el, k.value, k.decimals || 0, k.suffix || '');
-      } else {
-        el.textContent = fmtValue(k.value, k.decimals || 0, k.suffix || '');
-      }
+      if (!kpiAnimated) animateNumber(el, k.value, k.decimals || 0, k.suffix || '');
+      else el.textContent = fmtValue(k.value, k.decimals || 0, k.suffix || '');
     });
     kpiAnimated = true;
   }
 
   /* ============================================================
-     RENDER: FASES
+     RENDER: FASES (solo lectura; encabezado expande/contrae)
      ============================================================ */
   function renderPhases() {
     const wrap = document.getElementById('phases');
     wrap.innerHTML = phases.map(function (p, pi) {
       const open = isOpen(pi);
       const done = isDonePhase(p);
-      const h = state.hechos[p.id];
+      const h = HECHOS[p.id];
       const cls = done ? 'done' : open ? 'active' : 'locked';
       const stateLabel = done ? 'Completada' : open ? 'En curso' : 'Bloqueada';
       const stateIcon = done ? 'check' : open ? 'spark' : 'lock';
       const isExp = !!expanded[p.id];
 
       const stepsHtml = p.pasos.map(function (s, si) {
-        let st, tag, ico, aria;
-        if (si < h) { st = 'done'; tag = 'Hecho'; ico = icon('check', 14); aria = 'Hecho. Clic para deshacer desde aquí.'; }
-        else if (open && si === h) { st = 'current'; tag = 'En curso'; ico = '<span style="width:7px;height:7px;border-radius:50%;background:currentColor;display:block"></span>'; aria = 'En curso. Clic para marcar como hecho.'; }
-        else { st = 'locked'; tag = 'Bloqueado'; ico = icon('lock', 13); aria = 'Bloqueado.'; }
-        return '<button type="button" class="step ' + st + '" data-phase="' + p.id + '" data-step="' + si + '" style="--i:' + si + '" aria-label="' + s.t + ' · ' + aria + '">' +
+        let st, tag, ico;
+        if (si < h) {
+          st = 'done'; tag = 'Hecho'; ico = icon('check', 14);
+        } else if (open && si === h) {
+          st = 'current'; tag = 'En curso';
+          ico = '<span style="width:7px;height:7px;border-radius:50%;background:currentColor;display:block"></span>';
+        } else {
+          st = 'locked'; tag = 'Pendiente'; ico = icon('lock', 13);
+        }
+        return '<div class="step ' + st + '" style="--i:' + si + '">' +
           '<span class="step-ico">' + ico + '</span>' +
           '<span class="step-txt"><span class="step-t">' + s.t + '</span><span class="step-d">' + s.d + '</span></span>' +
-          '<span class="step-tag">' + tag + '</span></button>';
+          '<span class="step-tag">' + tag + '</span></div>';
       }).join('');
 
       let note = '';
@@ -943,13 +867,13 @@ footer { margin-top: 70px; padding: 26px 0 40px; border-top: 1px solid var(--lin
         const prev = phases[pi - 1];
         note = '<div class="phase-note">' + icon('lock', 15) + '<span>Se desbloquea al completar la <b>Fase ' + prev.numero + ' · ' + prev.nombre + '</b>.</span></div>';
       } else if (!done) {
-        note = '<div class="phase-note">' + icon('arrow', 15) + '<span>Marca el paso <b>En curso</b> cuando esté hecho: se guardará el avance y se desbloqueará el siguiente.</span></div>';
+        note = '<div class="phase-note">' + icon('spark', 15) + '<span>El avance lo actualiza el equipo We Are. Este detalle es <b>solo lectura</b>.</span></div>';
       }
 
       return '<article class="phase ' + cls + (isExp ? ' open' : '') + '" id="' + p.id + '">' +
         '<button type="button" class="phase-head" data-toggle-phase="' + p.id + '" aria-expanded="' + (isExp ? 'true' : 'false') + '" aria-controls="body-' + p.id + '">' +
           '<span class="phase-num">' + (done ? icon('check', 20) : (open ? String(p.numero) : icon('lock', 18))) + '</span>' +
-          '<span class="phase-title"><h3>' + (p.numero === 0 ? 'Fase 0 · ' : 'Fase ' + p.numero + ' · ') + p.nombre + '</h3><p>' + p.resumen + '</p>' +
+          '<span class="phase-title"><h3>Fase ' + p.numero + ' · ' + p.nombre + '</h3><p>' + p.resumen + '</p>' +
             '<span class="phase-progress"><span class="pbar"><i style="width:' + (h / p.pasos.length * 100) + '%"></i></span><span class="phase-count">' + h + ' de ' + p.pasos.length + ' pasos</span></span>' +
           '</span>' +
           '<span class="phase-state">' + icon(stateIcon, 13) + ' ' + stateLabel + '</span>' +
@@ -961,36 +885,36 @@ footer { margin-top: 70px; padding: 26px 0 40px; border-top: 1px solid var(--lin
   }
 
   /* ============================================================
-     RENDER: AHORA MISMO
+     RENDER: AHORA MISMO (solo lectura)
      ============================================================ */
   function renderNow() {
     const el = document.getElementById('nowList');
     const items = [];
     phases.forEach(function (p, pi) {
       if (!isOpen(pi) || isDonePhase(p)) return;
-      const s = p.pasos[state.hechos[p.id]];
-      items.push('<div class="now-item"><span class="now-dot"></span><span class="now-txt"><span class="ph">Fase ' + p.numero + ' · ' + p.nombre + '</span><span class="st">' + s.t + '</span></span><button type="button" class="btn btn-sm now-go" data-goto="' + p.id + '">Ir ' + icon('arrow', 14) + '</button></div>');
+      const s = p.pasos[HECHOS[p.id]];
+      items.push('<div class="now-item"><span class="now-dot"></span><span class="now-txt"><span class="ph">Fase ' + p.numero + ' · ' + p.nombre + '</span><span class="st">' + s.t + '</span><span class="ask-d">' + s.d + '</span></span></div>');
     });
     if (!items.length) {
-      el.innerHTML = '<div class="now-item"><span class="now-dot" style="background:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 22%,transparent)"></span><span class="now-txt"><span class="ph">Al día</span><span class="st">No hay pasos pendientes en las fases abiertas. ' + (donePhases() === phases.length ? '¡Proyecto completado!' : 'Completa la fase en curso para desbloquear la siguiente.') + '</span></span></div>';
+      el.innerHTML = '<div class="now-item"><span class="now-dot" style="background:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 22%,transparent)"></span><span class="now-txt"><span class="ph">Al día</span><span class="st">No hay pasos pendientes en las fases abiertas.</span></span></div>';
+    } else {
+      el.innerHTML = items.join('');
     }
-    el.innerHTML = items.join('');
   }
 
   /* ============================================================
-     RENDER: PENDIENTE DEL CLIENTE + DECISIONES + DATOS + BITÁCORA
+     RENDER: PENDIENTE DEL CLIENTE (solo lectura) + ESTÁTICOS
      ============================================================ */
   function renderAsks() {
     const el = document.getElementById('askList');
-    el.innerHTML = PROYECTO.cliente.map(function (a, i) {
-      const done = !!state.cliente[i];
-      return '<button type="button" class="ask' + (done ? ' done' : '') + '" data-ask="' + i + '" aria-pressed="' + (done ? 'true' : 'false') + '">' +
+    el.innerHTML = PROYECTO.cliente.map(function (a) {
+      const done = a.estado === 'recibido';
+      return '<div class="ask' + (done ? ' done' : '') + '">' +
         '<span class="ask-ico">' + icon(done ? 'check' : 'clock', 13) + '</span>' +
         '<span class="ask-txt"><span class="ask-t">' + a.t + '</span><span class="ask-d">' + a.d + '</span></span>' +
-        '<span class="ask-tag">' + (done ? 'Recibido' : 'Pendiente') + '</span></button>';
+        '<span class="ask-tag">' + (done ? 'Recibido' : 'Pendiente') + '</span></div>';
     }).join('');
-    const rec = PROYECTO.cliente.filter(function (_, i) { return state.cliente[i]; }).length;
-    document.getElementById('askCount').textContent = rec + ' de ' + PROYECTO.cliente.length + ' recibidos';
+    document.getElementById('askCount').textContent = recibidosCliente() + ' de ' + PROYECTO.cliente.length + ' recibidos';
   }
 
   function renderStatic() {
@@ -1014,127 +938,13 @@ footer { margin-top: 70px; padding: 26px 0 40px; border-top: 1px solid var(--lin
   }
 
   /* ============================================================
-     INTERACCIÓN
+     INTERACCIÓN: solo expandir/contraer fase, tema y copiar resumen
      ============================================================ */
   function setTheme() {
-    document.documentElement.dataset.theme = state.theme;
+    document.documentElement.dataset.theme = theme;
     const btn = document.getElementById('themeBtn');
-    btn.innerHTML = icon(state.theme === 'dark' ? 'sun' : 'moon', 18);
-    btn.title = state.theme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro';
-  }
-
-  function findPhase(pi) { return phases[pi]; }
-  function phaseIndexOf(id) { return phases.findIndex(function (p) { return p.id === id; }); }
-
-  function shakeEl(el) {
-    if (!el) return;
-    el.classList.remove('shake');
-    void el.offsetWidth;
-    el.classList.add('shake');
-  }
-
-  function onStepClick(id, idx, el) {
-    const pi = phaseIndexOf(id);
-    const p = findPhase(pi);
-    if (!p) return;
-    const h = state.hechos[p.id];
-
-    if (!isOpen(pi)) {
-      shakeEl(el);
-      const prev = phases[pi - 1];
-      toast('Completa la Fase ' + prev.numero + ' (' + prev.nombre + ') para desbloquear esta.', 'warn');
-      return;
-    }
-    if (idx < h) {
-      if (!confirm('¿Deshacer “' + p.pasos[idx].t + '” y los pasos posteriores de esta fase?')) return;
-      state.hechos[p.id] = idx;
-      saveState();
-      render();
-      toast('Paso desmarcado. El avance se actualizó.', 'info');
-      return;
-    }
-    if (idx !== h) {
-      shakeEl(el);
-      toast('Completa los pasos anteriores de esta fase.', 'warn');
-      return;
-    }
-
-    const opensBefore = phases.map(function (_, i) { return isOpen(i); });
-    const wasDone = isDonePhase(p);
-    const rect = el.getBoundingClientRect();
-    state.hechos[p.id] = h + 1;
-    saveState();
-    render();
-
-    const opensAfter = phases.map(function (_, i) { return isOpen(i); });
-    const nowDone = isDonePhase(p);
-    const cx = Math.max(20, Math.min(innerWidth - 20, rect.left + Math.min(rect.width / 2, 260)));
-    const cy = Math.max(20, Math.min(innerHeight - 20, rect.top + Math.min(rect.height / 2, 40)));
-    burst(cx, cy, nowDone ? 110 : 34);
-    toast(p.pasos[idx].t, 'ok');
-
-    if (nowDone && !wasDone) {
-      let unlocked = null;
-      phases.forEach(function (q, qi) {
-        if (qi > pi && opensAfter[qi] && !opensBefore[qi] && isDonePhase(phases[qi - 1])) {
-          if (!unlocked) unlocked = q;
-        }
-      });
-      if (unlocked) {
-        expanded[unlocked.id] = true;
-        renderPhases();
-        setTimeout(function () {
-          if (!reduced) {
-            burst(innerWidth * 0.18, innerHeight * 0.38, 80);
-            burst(innerWidth * 0.82, innerHeight * 0.38, 80);
-          }
-          toast('🔓 Fase ' + unlocked.numero + ' desbloqueada: ' + unlocked.nombre, 'unlock');
-        }, 320);
-      } else {
-        toast('🎉 Fase completada: ' + p.nombre, 'unlock');
-      }
-      if (donePhases() === phases.length) {
-        setTimeout(function () {
-          celebrate();
-          toast('🏆 ¡Todo el plan completado!', 'unlock');
-        }, 450);
-      }
-    }
-  }
-
-  function onAskToggle(i, el) {
-    const was = !!state.cliente[i];
-    state.cliente[i] = !was;
-    saveState();
-    renderAsks();
-    updateHero();
-    const allDone = PROYECTO.cliente.every(function (_, k) { return state.cliente[k]; });
-    if (!was) {
-      burst(window.innerWidth - 120, window.innerHeight - 80, 10);
-      if (allDone) {
-        celebrate();
-        toast('✨ Todo lo pendiente del cliente está recibido', 'unlock');
-      }
-    }
-  }
-
-  function resetAll() {
-    if (!confirm('¿Restablecer el avance al estado real de hoy y limpiar las marcas del cliente?')) return;
-    state.hechos = Object.assign({}, initialHechos);
-    state.cliente = {};
-    saveState();
-    render();
-    toast('Avance restablecido al estado real.', 'info');
-  }
-
-  function demoComplete() {
-    phases.forEach(function (p) { state.hechos[p.id] = p.pasos.length; });
-    expanded = {};
-    phases.forEach(function (p) { expanded[p.id] = false; });
-    saveState();
-    render();
-    celebrate();
-    toast('Modo demo: todas las fases completadas ✨ Usa “Restablecer” para volver al avance real.', 'unlock');
+    btn.innerHTML = icon(theme === 'dark' ? 'sun' : 'moon', 18);
+    btn.title = theme === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro';
   }
 
   async function copySummary() {
@@ -1145,12 +955,10 @@ footer { margin-top: 70px; padding: 26px 0 40px; border-top: 1px solid var(--lin
     ];
     phases.forEach(function (p, pi) {
       const st = isDonePhase(p) ? 'completada' : isOpen(pi) ? 'en curso' : 'bloqueada';
-      lines.push('Fase ' + p.numero + ' · ' + p.nombre + ': ' + state.hechos[p.id] + '/' + p.pasos.length + ' (' + st + ')');
+      lines.push('Fase ' + p.numero + ' · ' + p.nombre + ': ' + HECHOS[p.id] + '/' + p.pasos.length + ' (' + st + ')');
     });
-    const next = document.getElementById('nextMilestone').textContent;
-    lines.push('Próximo hito: ' + next);
-    const rec = PROYECTO.cliente.filter(function (_, i) { return state.cliente[i]; }).length;
-    lines.push('Pendiente del cliente: ' + rec + '/' + PROYECTO.cliente.length + ' recibidos');
+    lines.push('Próximo hito: ' + document.getElementById('nextMilestone').textContent);
+    lines.push('Pendiente del cliente: ' + recibidosCliente() + '/' + PROYECTO.cliente.length + ' recibidos');
     const text = lines.join('\n');
     try {
       await navigator.clipboard.writeText(text);
@@ -1160,14 +968,11 @@ footer { margin-top: 70px; padding: 26px 0 40px; border-top: 1px solid var(--lin
       ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
       document.body.appendChild(ta); ta.select();
       try { document.execCommand('copy'); toast('Resumen copiado al portapapeles', 'ok'); }
-      catch (e2) { toast('No se pudo copiar automáticamente', 'warn'); }
+      catch (e2) { toast('No se pudo copiar automáticamente'); }
       ta.remove();
     }
   }
 
-  /* ============================================================
-     EVENTOS
-     ============================================================ */
   document.addEventListener('click', function (ev) {
     const t = ev.target;
     if (!(t instanceof Element)) return;
@@ -1179,45 +984,26 @@ footer { margin-top: 70px; padding: 26px 0 40px; border-top: 1px solid var(--lin
       renderPhases();
       return;
     }
-    const step = t.closest('[data-step]');
-    if (step) {
-      onStepClick(step.getAttribute('data-phase'), parseInt(step.getAttribute('data-step'), 10), step);
-      return;
-    }
-    const go = t.closest('[data-goto]');
-    if (go) {
-      const id = go.getAttribute('data-goto');
-      expanded[id] = true;
-      renderPhases();
-      const card = document.getElementById(id);
-      if (card) card.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
-      return;
-    }
-    const ask = t.closest('[data-ask]');
-    if (ask) {
-      onAskToggle(parseInt(ask.getAttribute('data-ask'), 10), ask);
-      return;
-    }
     if (t.closest('#themeBtn')) {
-      state.theme = state.theme === 'dark' ? 'light' : 'dark';
-      saveState(); setTheme();
+      theme = theme === 'dark' ? 'light' : 'dark';
+      saveTheme();
+      setTheme();
       return;
     }
-    if (t.closest('#copyBtn')) { copySummary(); return; }
-    if (t.closest('#resetBtn')) { resetAll(); return; }
-    if (t.closest('#demoBtn')) { demoComplete(); return; }
+    if (t.closest('#copyBtn')) {
+      copySummary();
+    }
   });
 
   /* ============================================================
      REVELADO AL SCROLL
      ============================================================ */
-  let io = null;
   function setupReveal() {
     if (!('IntersectionObserver' in window) || reduced) {
       document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
       return;
     }
-    io = new IntersectionObserver(function (entries) {
+    const io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
       });
@@ -1271,7 +1057,7 @@ footer { margin-top: 70px; padding: 26px 0 40px; border-top: 1px solid var(--lin
       requestAnimationFrame(frame);
     }
     resize();
-    window.addEventListener('resize', function () { resize(); sizeConfetti(); });
+    window.addEventListener('resize', resize);
     requestAnimationFrame(frame);
   }
 
@@ -1287,28 +1073,22 @@ footer { margin-top: 70px; padding: 26px 0 40px; border-top: 1px solid var(--lin
   }
 
   function init() {
-    loadState();
+    loadTheme();
     setTheme();
     document.getElementById('copyBtn').innerHTML = icon('copy', 18);
     renderStatic();
     buildKpis();
-    phases.forEach(function (p, i) {
-      expanded[p.id] = i > 0 && isOpen(i) && i !== phases.length - 1 ? true : false;
-    });
-    // Fases abiertas e incompletas se muestran expandidas; f0 y bloqueadas cerradas.
+    // Todas las fases compactadas por defecto; el clic en el encabezado solo expande/contrae.
     expanded = {};
-    phases.forEach(function (p, i) {
-      expanded[p.id] = isOpen(i) && !isDonePhase(p) && i <= 2;
-    });
+    phases.forEach(function (p) { expanded[p.id] = false; });
     render();
     setupReveal();
     setupBg();
-    sizeConfetti();
   }
 
-  window.addEventListener('resize', sizeConfetti);
   init();
 })();
+
 </script>
 </body>
 </html>

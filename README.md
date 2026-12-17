@@ -1,15 +1,17 @@
 # We Are SST · Seguimiento del proyecto
 
 Página web de una sola hoja (`index.html`) para compartir con el cliente el avance del proyecto:
-fases generales con pasos desbloqueables, pendientes del cliente, decisiones tomadas, datos reales
-del inventario y bitácora.
+fases generales con pasos, pendientes del cliente, decisiones tomadas, datos reales del inventario
+y bitácora.
 
 - **Sin dependencias externas:** HTML + CSS + JS embebidos; funciona offline con doble clic.
-- **Interactiva:** los pasos se marcan como hechos (con confeti y desbloqueo del siguiente) y el
-  avance se guarda en `localStorage` del navegador.
-- **Modo demo:** botón “Modo demo: completar todo” para mostrar el potencial y “Restablecer avance
-  real” para volver al estado actual.
-- **Tema claro/oscuro** y botón para copiar el resumen del avance.
+- **Solo lectura para el cliente:** el avance y los pendientes se ajustan únicamente por código en
+  el objeto `PROYECTO`. La página no permite marcar pasos ni cambiar estados con clics.
+- **Fases compactadas por defecto:** todas las fases inician cerradas; hacer clic en el encabezado
+  solo expande o contrae el detalle de sus pasos, sin modificar el avance.
+- **Animaciones:** anillo de progreso, contadores, fondo de partículas, revelado al scroll y tema
+  claro/oscuro (la única preferencia que se guarda en el navegador).
+- **Copiar resumen** del avance en texto plano.
 
 ## Ver en local
 
@@ -20,18 +22,20 @@ python3 -m http.server 8090
 # http://127.0.0.1:8090/
 ```
 
-## Actualizar el avance
+## Cómo actualizar el avance (solo equipo We Are)
 
 Todo el contenido está en el objeto `PROYECTO` dentro del `<script>` de `index.html`:
 
-- `fases[].hechosIniciales`: cuántos pasos de esa fase están hechos hoy.
-- `fases[].abiertaInicial`: `true` si la fase ya se puede trabajar aunque la anterior no esté 100 %.
-- `cliente`, `decisiones`, `comparativa`, `bitacora`: secciones informativas.
+- `fases[].hechosIniciales`: cuántos pasos de esa fase están hechos (0 a `pasos.length`).
+- `fases[].abiertaInicial`: `true` si la fase está abierta aunque la anterior no esté 100 %.
+  La siguiente fase se desbloquea automáticamente cuando la anterior llega a su total de pasos.
+- `fases[].pasos[]`: título (`t`) y detalle (`d`) de cada paso.
+- `cliente[].estado`: `'pendiente'` o `'recibido'` para cada solicitud al cliente.
+- `decisiones`, `comparativa`, `bitacora`, `KPIS`: secciones informativas.
 - `PROYECTO.actualizado`: fecha visible en la cabecera.
 
-Los pasos se desbloquean en orden dentro de cada fase; la siguiente fase se desbloquea al completar
-la anterior (salvo las marcadas con `abiertaInicial`). El progreso que marque el cliente en su
-navegador es local a ese navegador y no modifica el archivo.
+El estado inicial actual es: Fase 0 completada (6/6), Fase 1 en curso (6/9), Fase 2 en curso (4/8),
+Fases 3–5 bloqueadas; 16/44 pasos (36 %); 0/7 pendientes del cliente recibidos.
 
 ## Publicar con GitHub Pages
 
