@@ -376,7 +376,6 @@ footer { margin-top: 70px; padding: 26px 0 40px; border-top: 1px solid var(--lin
         <div class="hero-cta">
           <a class="btn btn-primary" href="#fases">Ver fases y pasos</a>
           <a class="btn" href="#pendientes">Pendientes del cliente</a>
-          <span class="pill"><span class="dot" style="background:var(--accent)"></span> Avance gestionado por We Are</span>
         </div>
         <div class="hero-mini">
           <div class="mini"><span class="k">Fases</span><span class="v" id="miniFases">—</span><span class="s">completadas</span></div>
@@ -425,10 +424,9 @@ footer { margin-top: 70px; padding: 26px 0 40px; border-top: 1px solid var(--lin
       <div>
         <span class="eyebrow">Roadmap del proyecto</span>
         <h2>Fases generales</h2>
-        <p>Vista compacta del plan. Haz clic en una fase solo para expandir o contraer su detalle; el avance lo actualiza el equipo We Are por código.</p>
+        <p>Cada fase muestra su avance real y el detalle de sus pasos.</p>
       </div>
       <div class="phase-toolbar">
-        <span class="readonly-pill">Solo lectura · actualizado por We Are</span>
         <div class="legend" aria-hidden="true">
           <span><i class="lg-dot lg-done"></i> Hecho</span>
           <span><i class="lg-dot lg-cur"></i> En curso</span>
@@ -459,7 +457,7 @@ footer { margin-top: 70px; padding: 26px 0 40px; border-top: 1px solid var(--lin
         <div class="row-between" style="display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap">
           <div>
             <h3>Pendiente del cliente</h3>
-            <p class="panel-sub">Estado actual de lo que necesitamos del cliente. Lo actualiza el equipo We Are.</p>
+            <p class="panel-sub">Lo que necesitamos del cliente para continuar.</p>
           </div>
           <span class="ask-count" id="askCount">0 de 0 recibidos</span>
         </div>
@@ -504,8 +502,7 @@ footer { margin-top: 70px; padding: 26px 0 40px; border-top: 1px solid var(--lin
 
 <footer>
   <div class="foot-in">
-    <span><b>We Are SST</b> · Seguimiento del proyecto · página autocontenida y offline.</span>
-    <span>El avance y los pendientes los actualiza el equipo We Are por código.</span>
+    <span><b>We Are SST</b> · Seguimiento del proyecto.</span>
   </div>
 </footer>
 
@@ -651,7 +648,7 @@ footer { margin-top: 70px; padding: 26px 0 40px; border-top: 1px solid var(--lin
       { fecha: '17 dic · 11:50', titulo: 'Datos reales extraídos', texto: '5 ZIP movidos a datos_ge/zips y extraídos en datos_ge/extraido: 439 + 7.396 archivos con manifiestos SHA-256.' },
       { fecha: '17 dic · 12:00', titulo: 'App base + flujo SST', texto: 'Core, login, panel, ficha de empresa, expediente SST de 9 etapas y pantalla de inventario; flujo completo probado por HTTP.' },
       { fecha: '17 dic · 12:05', titulo: 'Inventario y pruebas', texto: 'Escaneo real de ambas empresas con CSV y línea base; 17 pruebas PASS; 0 FK y 0 ENUM en el esquema.' },
-      { fecha: '17 dic · 12:25', titulo: 'Seguimiento con el cliente', texto: 'Página interactiva We Are SST para compartir avance, pendientes y decisiones; publicada como sitio estático.' }
+      { fecha: '17 dic · 12:25', titulo: 'Seguimiento con el cliente', texto: 'Página We Are SST para compartir avance, pendientes y decisiones.' }
     ]
   };
 
@@ -866,8 +863,6 @@ footer { margin-top: 70px; padding: 26px 0 40px; border-top: 1px solid var(--lin
       if (!open) {
         const prev = phases[pi - 1];
         note = '<div class="phase-note">' + icon('lock', 15) + '<span>Se desbloquea al completar la <b>Fase ' + prev.numero + ' · ' + prev.nombre + '</b>.</span></div>';
-      } else if (!done) {
-        note = '<div class="phase-note">' + icon('spark', 15) + '<span>El avance lo actualiza el equipo We Are. Este detalle es <b>solo lectura</b>.</span></div>';
       }
 
       return '<article class="phase ' + cls + (isExp ? ' open' : '') + '" id="' + p.id + '">' +
